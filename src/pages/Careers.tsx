@@ -35,7 +35,7 @@ export default function Careers() {
         <a href="#apply" className="inline-flex items-center gap-2 h-11 rounded-full px-7 bg-primary hover:bg-primary/90 text-primary-foreground text-sm font-semibold shadow-md">Apply Now <ArrowRight className="w-4 h-4" /></a>
       </PageHero>
 
-      <section className="py-24 bg-secondary/30">
+      <section className="py-16 md:py-24 bg-secondary/30">
         <Container>
           <div className="text-center max-w-2xl mx-auto mb-12">
             <Eyebrow>{careers.why.section_label}</Eyebrow>
@@ -46,8 +46,8 @@ export default function Careers() {
             {careers.why.perks.map((p, i) => {
               const Icon = perkIcons[i % perkIcons.length];
               return (
-                <div key={p.id} className="bg-card rounded-2xl border border-border p-7 hover:shadow-md transition-shadow">
-                  <div className={`w-14 h-14 rounded-2xl ring-1 flex items-center justify-center mb-5 ${tones[i % tones.length]}`} aria-hidden><Icon className="w-7 h-7" strokeWidth={1.75} /></div>
+                <div key={p.id} className="bg-card rounded-2xl border border-border p-5 sm:p-7 hover:shadow-md transition-shadow">
+                  <div className={`w-12 h-12 sm:w-14 sm:h-14 rounded-2xl ring-1 flex items-center justify-center mb-4 sm:mb-5 ${tones[i % tones.length]}`} aria-hidden><Icon className="w-7 h-7" strokeWidth={1.75} /></div>
                   <h3 className="text-foreground font-semibold mb-2 text-lg">{p.title}</h3>
                   <p className="text-muted-foreground text-sm leading-relaxed">{p.description}</p>
                 </div>
@@ -60,7 +60,7 @@ export default function Careers() {
         </Container>
       </section>
 
-      <section className="py-24 bg-muted">
+      <section className="py-16 md:py-24 bg-muted">
         <Container>
           <h2 className={`${h2} mb-10`}>Current Openings in Houston</h2>
           <div className="flex flex-col gap-4 max-w-4xl">
@@ -98,7 +98,7 @@ export default function Careers() {
         </Container>
       </section>
 
-      <section id="apply" className="py-24 bg-background scroll-mt-16">
+      <section id="apply" className="py-16 md:py-16 md:py-24 bg-background scroll-mt-16">
         <Container className="max-w-2xl">
           <div className="text-center mb-10">
             <h2 className={h2}>{careers.form.headline}</h2>

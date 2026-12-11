@@ -11,7 +11,7 @@ export default function About() {
     <>
       <PageHero title={about.hero.headline} intro={about.hero.subheadline} image={images.aboutHero} alt="Vibrant Care team with senior clients" />
 
-      <section className="py-24 bg-background">
+      <section className="py-16 md:py-24 bg-background">
         <Container className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
           <div>
             <Eyebrow>{about.story.section_label}</Eyebrow>
@@ -28,7 +28,7 @@ export default function About() {
         </Container>
       </section>
 
-      <section className="py-24 bg-muted">
+      <section className="py-16 md:py-24 bg-muted">
         <Container>
           <div className="max-w-3xl mb-12">
             <Eyebrow>{about.mission.section_label}</Eyebrow>
