@@ -23,3 +23,10 @@ export function Eyebrow({ children }: { children: ReactNode }) {
 }
 
 export const h2 = "text-foreground font-semibold mb-4 leading-tight text-[clamp(1.75rem,3vw,2.5rem)]";
+
+// Soft brand tones from the logo: blue, peach heart, sage leaf.
+export const tones = [
+  "bg-[#E6F0FB] text-[#1A5DA8] ring-[#C9DDF4]",
+  "bg-[#FDEDE6] text-[#D9714E] ring-[#F8D6C8]",
+  "bg-[#EAF3E6] text-[#5E8F4E] ring-[#D3E6CB]",
+];

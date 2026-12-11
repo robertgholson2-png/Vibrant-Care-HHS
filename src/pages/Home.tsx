@@ -1,9 +1,9 @@
 import { useState } from "react";
 import type { ReactNode } from "react";
-import { ArrowRight, CalendarClock, CircleCheckBig, ClipboardCheck, HandCoins, HeartHandshake, House, Phone, ShieldCheck, Star, Wallet } from "lucide-react";
+import { ArrowRight, CalendarClock, CircleCheckBig, ClipboardCheck, HandCoins, HeartHandshake, House, Phone, PhoneCall, ShieldCheck, Star, Wallet } from "lucide-react";
 import { Button } from "../components/Button";
 import { CtaSplit } from "../components/CtaSplit";
-import { Container, Eyebrow, h2 } from "../components/Section";
+import { Container, Eyebrow, h2, tones } from "../components/Section";
 import { images, insurers, pages, site } from "../content/site";
 
 const home = pages.home;
@@ -77,18 +77,18 @@ function Insurers() {
   );
 }
 
-function CardGrid({ cards, icons, cols }: { cards: { id: string; title: string; description: string; emoji?: string }[]; icons: typeof Phone[]; cols: string }) {
+function CardGrid({ cards, icons, cols }: { cards: { id: string; title: string; description: string }[]; icons: typeof Phone[]; cols: string }) {
   return (
     <div className={`grid grid-cols-1 md:grid-cols-2 ${cols} gap-6`}>
       {cards.map((c, i) => {
         const Icon = icons[i % icons.length];
         return (
           <div key={c.id} className="bg-card rounded-2xl border border-border p-7 hover:shadow-md transition-shadow">
-            {c.emoji
-              ? <div className="text-3xl leading-none mb-5" aria-hidden>{c.emoji}</div>
-              : <div className="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center mb-4"><Icon className="w-6 h-6 text-primary" /></div>}
+            <div className={`w-14 h-14 rounded-2xl ring-1 flex items-center justify-center mb-5 ${tones[i % tones.length]}`} aria-hidden>
+              <Icon className="w-7 h-7" strokeWidth={1.75} />
+            </div>
             <h3 className="text-foreground font-heading font-semibold mb-3 text-lg">{c.title}</h3>
-            <p className={`${c.emoji ? "text-primary" : "text-muted-foreground"} text-sm leading-relaxed`}>{c.description}</p>
+            <p className="text-muted-foreground text-sm leading-relaxed">{c.description}</p>
           </div>
         );
       })}
@@ -118,7 +118,7 @@ function FamilyProgram() {
           <h2 id="family-heading" className={h2}>{f.headline}</h2>
           <p className="text-muted-foreground text-lg leading-relaxed">{f.body}</p>
         </div>
-        <CardGrid cards={f.cards} icons={[HandCoins, House, ClipboardCheck, ShieldCheck, CalendarClock, HeartHandshake]} cols="lg:grid-cols-3" />
+        <CardGrid cards={f.cards} icons={[HandCoins, House, ClipboardCheck, ShieldCheck, CalendarClock, PhoneCall]} cols="lg:grid-cols-3" />
         <Callout title={f.callout_title} body={f.callout_body} dark>
           <Button to="/careers" variant="white">{f.callout_secondary}</Button>
           <Button to="/contact" variant="outline-light">{f.callout_primary}</Button>

@@ -75,7 +75,7 @@ export default function Contact() {
                 <select name="care" required defaultValue="" className={field}><option value="" disabled>Select an option</option>{c.form.care_options.map((o) => <option key={o}>{o}</option>)}</select>
               </label>
               <label className="grid gap-1.5 text-sm font-semibold">{c.form.message_label}<textarea name="message" rows={5} className={field} /></label>
-              <p className="text-xs text-muted-foreground">Please don't include medical details here — we'll discuss those privately.</p>
+              <p className="text-xs text-muted-foreground">Please don't include medical details here; we'll discuss those privately.</p>
               <button type="submit" className="w-full h-11 rounded-full bg-primary hover:bg-primary/90 text-primary-foreground font-semibold" disabled={status === "sending"}>{status === "sending" ? "Sending…" : c.form.submit_label}</button>
               {status === "error" && <p role="alert" className="text-sm text-red-700 text-center">Sorry, that didn't go through. Please call us at {site.phone} or email {site.email}.</p>}
             </form>

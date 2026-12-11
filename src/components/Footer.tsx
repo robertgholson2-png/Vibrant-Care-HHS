@@ -19,7 +19,7 @@ export function Footer() {
             {site.taglines.join(" · ")}
           </p>
           <p className="text-sm leading-relaxed mb-6 text-white/60">
-            Compassionate home care for Houston's seniors — helping families find peace of mind.
+            Compassionate home care for Houston's seniors, helping families find peace of mind.
           </p>
           {socials.length > 0 && (
             <div className="flex gap-2">

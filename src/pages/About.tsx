@@ -1,6 +1,6 @@
 import { HandHeart, Heart, House, ShieldCheck } from "lucide-react";
 import { CtaSplit } from "../components/CtaSplit";
-import { Container, Eyebrow, PageHero, h2 } from "../components/Section";
+import { Container, Eyebrow, PageHero, h2, tones } from "../components/Section";
 import { images, pages } from "../content/site";
 
 const about = pages.about;
@@ -34,7 +34,7 @@ export default function About() {
               const Icon = valueIcons[i % valueIcons.length];
               return (
                 <div key={v.id} className="bg-card rounded-2xl p-7 border border-border">
-                  <div className="w-10 h-10 rounded-xl bg-primary/10 flex items-center justify-center mb-4"><Icon className="w-5 h-5 text-primary" /></div>
+                  <div className={`w-12 h-12 rounded-2xl ring-1 flex items-center justify-center mb-4 ${tones[i % tones.length]}`} aria-hidden><Icon className="w-6 h-6" strokeWidth={1.75} /></div>
                   <h3 className="text-foreground mb-2 font-semibold text-lg">{v.title}</h3>
                   <p className="text-muted-foreground text-sm leading-relaxed">{v.description}</p>
                 </div>

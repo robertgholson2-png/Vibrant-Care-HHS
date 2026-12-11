@@ -1,6 +1,6 @@
 import { useState, type FormEvent } from "react";
 import { Briefcase, CalendarClock, CircleCheckBig, GraduationCap, HandCoins, HeartHandshake, LifeBuoy, MapPin, UserCheck } from "lucide-react";
-import { Container, Eyebrow, PageHero, h2 } from "../components/Section";
+import { Container, Eyebrow, PageHero, h2, tones } from "../components/Section";
 import { images, pages, sendForm, site } from "../content/site";
 
 const careers = pages.careers;
@@ -44,7 +44,7 @@ export default function Careers() {
               const Icon = perkIcons[i % perkIcons.length];
               return (
                 <div key={p.id} className="bg-card rounded-2xl border border-border p-7 hover:shadow-md transition-shadow">
-                  <div className="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center mb-4"><Icon className="w-6 h-6 text-primary" /></div>
+                  <div className={`w-14 h-14 rounded-2xl ring-1 flex items-center justify-center mb-5 ${tones[i % tones.length]}`} aria-hidden><Icon className="w-7 h-7" strokeWidth={1.75} /></div>
                   <h3 className="text-foreground font-semibold mb-2 text-lg">{p.title}</h3>
                   <p className="text-muted-foreground text-sm leading-relaxed">{p.description}</p>
                 </div>
