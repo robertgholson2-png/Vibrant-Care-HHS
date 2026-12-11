@@ -34,7 +34,7 @@ export default function Contact() {
         <p className="text-muted-foreground text-lg leading-relaxed">{c.hero.body}</p>
       </Container>
     </section>
-    <section className="py-20 sm:py-24 bg-background">
+    <section className="py-14 sm:py-24 bg-background">
       <Container className="grid grid-cols-1 lg:grid-cols-2 gap-14">
         <div>
           <h2 className="font-semibold text-xl mb-5">{c.details.title}</h2>
@@ -59,7 +59,7 @@ export default function Contact() {
               {c.form.success_message}
             </div>
           ) : (
-            <form onSubmit={onSubmit} className="grid gap-5">
+            <form id="contact-form" onSubmit={onSubmit} className="grid gap-5 scroll-mt-24">
               <input name="company" tabIndex={-1} autoComplete="off" className="hidden" aria-hidden />
               <label className="grid gap-1.5 text-sm font-semibold">{c.form.name_label}<input name="name" required className={field} autoComplete="name" /></label>
               <div className="grid sm:grid-cols-2 gap-5">

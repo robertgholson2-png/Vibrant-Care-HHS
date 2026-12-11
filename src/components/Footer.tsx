@@ -12,8 +12,8 @@ export function Footer() {
 
   return (
     <footer className="bg-footer-bg text-footer-fg">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10">
-        <div>
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-16 grid grid-cols-2 lg:grid-cols-4 gap-x-6 gap-y-10">
+        <div className="col-span-2 lg:col-span-1">
           <Link to="/" className="inline-block mb-5"><Logo light /></Link>
           <p className="flex flex-wrap gap-x-2 text-xs font-semibold tracking-[0.15em] uppercase text-accent mb-4">
             {site.taglines.join(" · ")}
@@ -46,7 +46,7 @@ export function Footer() {
             {nav.map((n) => <li key={n.to}><Link to={n.to} className="text-sm text-white/60 hover:text-white">{n.label}</Link></li>)}
           </ul>
         </div>
-        <div>
+        <div className="col-span-2 lg:col-span-1">
           <h3 className="font-sans text-xs font-semibold uppercase tracking-widest mb-5 text-white/40">Contact Us</h3>
           <ul className="flex flex-col gap-4 text-sm text-white/60">
             <li className="flex gap-3"><MapPin className="w-4 h-4 mt-0.5 shrink-0 text-accent" /><span>{site.address[0]}<br />{site.address[1]}</span></li>
