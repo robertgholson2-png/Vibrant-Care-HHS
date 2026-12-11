@@ -8,6 +8,7 @@ export const site = {
   phone: "(832) 308-8532",
   phoneHref: "tel:+18323088532",
   email: "admin@vibrantcare.health",
+  emails: ["admin@vibrantcare.health", "Rgholson@vibrantcare.health", "ar@vibrantcare.health", "ap@vibrantcare.health"],
   address: ["1 Riverway Dr #1700", "Houston, TX 77056"],
   hours: ["Mon – Fri: 8am – 6pm", "24/7 Care Available"],
   taglines: ["Compassionate Care", "Vibrant Lives", "Better Together"],
@@ -29,6 +30,8 @@ export const images = {
     s3: "/images/services-meal-prep.jpg",
     s4: "/images/services-housekeeping.jpg",
     s5: "/images/services-supervision-safety.jpg",
+    s6: "/images/services-alzheimers-dementia.jpg",
+    s7: "/images/services-post-surgery-care.jpg",
   } as Record<string, string>,
 };
 
@@ -40,19 +43,12 @@ export const nav = [
   { to: "/contact", label: "Contact" },
 ];
 
-export const heroBullets = [
-  "Eligible family members can participate in our paid caregiver program",
-  "Training & support provided — no experience needed",
-  "Flexible hours that work around your schedule",
-  "No eligible family member? We also provide professional caregivers.",
-];
-
 export const insurers = [
-  "Community Health Choice",
-  "Molina Healthcare of Texas",
-  "UnitedHealthcare Community Plan",
-  "Texas Children's Health Plan",
-  "Amerigroup / Wellpoint",
+  { name: "Community Health Choice", logo: "/images/insurers/community-health-choice.png" },
+  { name: "Molina Healthcare of Texas", logo: "/images/insurers/molina.png" },
+  { name: "UnitedHealthcare Community Plan", logo: "/images/insurers/unitedhealthcare.png" },
+  { name: "Texas Children's Health Plan", logo: "/images/insurers/texas-childrens.png" },
+  { name: "Amerigroup / Wellpoint", logo: "/images/insurers/wellpoint.png" },
 ];
 
 // Footer service links → anchors on the Services page.
@@ -64,8 +60,12 @@ export const footerServices = [
   { id: "s4", label: "Light Housekeeping" },
 ];
 
-// Sends a form as an email draft. The live site posts to a GoDaddy-hosted API that won't exist on Vercel.
-export function openEmail(subject: string, fields: Record<string, FormDataEntryValue | null>) {
-  const body = Object.entries(fields).map(([k, v]) => `${k}: ${v ?? ""}`).join("\n");
-  window.location.href = `mailto:${site.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+// Sends a form to the /api/contact function, which emails it to the office.
+export async function sendForm(kind: "contact" | "application", fields: Record<string, FormDataEntryValue | null>) {
+  const res = await fetch("/api/contact", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ kind, fields }),
+  });
+  if (!res.ok) throw new Error(`Form failed (${res.status})`);
 }

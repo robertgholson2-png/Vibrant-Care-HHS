@@ -1,9 +1,10 @@
 import { useState } from "react";
-import { ArrowRight, CircleCheckBig, Star } from "lucide-react";
+import type { ReactNode } from "react";
+import { ArrowRight, CalendarClock, CircleCheckBig, ClipboardCheck, HandCoins, HeartHandshake, House, Phone, PhoneCall, ShieldCheck, Star, Wallet } from "lucide-react";
 import { Button } from "../components/Button";
 import { CtaSplit } from "../components/CtaSplit";
-import { Container, Eyebrow, h2 } from "../components/Section";
-import { heroBullets, images, insurers, pages, site } from "../content/site";
+import { Container, Eyebrow, h2, tones } from "../components/Section";
+import { images, insurers, pages, site } from "../content/site";
 
 const home = pages.home;
 
@@ -12,6 +13,8 @@ export default function Home() {
     <>
       <Hero />
       <Insurers />
+      <FamilyProgram />
+      <PrivatePay />
       <HowItWorks />
       <Trust />
       <CtaSplit cta={home.cta} />
@@ -38,7 +41,7 @@ function Hero() {
           <h1 className="text-white mb-4 leading-tight font-semibold text-[clamp(2.5rem,5vw,4rem)]">{home.hero.headline}</h1>
           <p className="text-white/70 leading-relaxed mb-5 max-w-md">{home.hero.subheadline}</p>
           <ul className="flex flex-col gap-2 mb-8 max-w-sm">
-            {heroBullets.map((b) => (
+            {home.hero.bullets.map((b) => (
               <li key={b} className="flex items-start gap-2.5 text-sm text-white/80">
                 <CircleCheckBig className="w-4 h-4 text-accent shrink-0 mt-0.5" />{b}
               </li>
@@ -46,7 +49,7 @@ function Hero() {
           </ul>
           <div className="flex flex-col sm:flex-row gap-3">
             <Button to="/contact">{home.hero.cta_primary} <ArrowRight className="w-4 h-4" /></Button>
-            <Button to="/careers" variant="outline-light">{home.hero.cta_secondary}</Button>
+            <Button to="/services" variant="outline-light">{home.hero.cta_secondary}</Button>
           </div>
         </div>
       </Container>
@@ -55,22 +58,100 @@ function Hero() {
 }
 
 function Insurers() {
-  const Item = ({ name, hidden }: { name: string; hidden?: boolean }) => (
-    <div aria-hidden={hidden} className="flex items-center justify-center px-5 py-3 rounded-lg shrink-0 bg-white border border-border shadow-sm min-w-[190px] min-h-[56px]">
-      <span className="w-1 h-8 rounded-full bg-primary mr-2.5" />
-      <span className="text-xs font-bold text-foreground whitespace-nowrap">{name}</span>
+  const Item = ({ name, logo, hidden }: { name: string; logo: string; hidden?: boolean }) => (
+    <div aria-hidden={hidden} className="flex items-center justify-center shrink-0 bg-white border border-border rounded-xl shadow-sm w-[200px] h-[84px] px-5 py-3">
+      <img src={logo} alt={hidden ? "" : name} className="max-h-[52px] max-w-full object-contain" loading="lazy" />
     </div>
   );
   return (
-    <div className="bg-background border-b border-border overflow-hidden py-3 px-4">
-      <p className="text-center text-[10px] font-semibold uppercase tracking-widest text-muted-foreground mb-2">Insurances We Accept</p>
-      <div className="relative overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_8%,black_92%,transparent)]">
-        <div className="flex gap-5 w-max animate-marquee motion-reduce:animate-none">
-          {insurers.map((n) => <Item key={n} name={n} />)}
-          {insurers.map((n) => <Item key={`${n}-dup`} name={n} hidden />)}
+    <div className="bg-background border-b border-border overflow-hidden py-4 px-4">
+      <p className="text-center text-[11px] font-semibold uppercase tracking-widest text-primary mb-3">Insurances We Accept</p>
+      <div className="relative overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_6%,black_94%,transparent)]">
+        {/* Two identical halves, each wide enough to cover any screen; sliding by exactly half loops with no gap. */}
+        <div className="flex w-max animate-marquee motion-reduce:animate-none">
+          {[0, 1].map((half) => (
+            <div key={half} className="flex shrink-0" aria-hidden={half === 1}>
+              {Array.from({ length: 4 }).flatMap((_, r) =>
+                insurers.map((n) => (
+                  <div key={`${r}-${n.name}`} className="pr-5 shrink-0"><Item {...n} hidden={half === 1 || r > 0} /></div>
+                )),
+              )}
+            </div>
+          ))}
         </div>
       </div>
     </div>
+  );
+}
+
+function CardGrid({ cards, icons, cols }: { cards: { id: string; title: string; description: string }[]; icons: typeof Phone[]; cols: string }) {
+  return (
+    <div className={`grid grid-cols-1 md:grid-cols-2 ${cols} gap-6`}>
+      {cards.map((c, i) => {
+        const Icon = icons[i % icons.length];
+        return (
+          <div key={c.id} className="bg-card rounded-2xl border border-border p-7 hover:shadow-md transition-shadow">
+            <div className={`w-14 h-14 rounded-2xl ring-1 flex items-center justify-center mb-5 ${tones[i % tones.length]}`} aria-hidden>
+              <Icon className="w-7 h-7" strokeWidth={1.75} />
+            </div>
+            <h3 className="text-foreground font-heading font-semibold mb-3 text-lg">{c.title}</h3>
+            <p className="text-muted-foreground text-sm leading-relaxed">{c.description}</p>
+          </div>
+        );
+      })}
+    </div>
+  );
+}
+
+function Callout({ title, body, dark, children }: { title: string; body: string; dark?: boolean; children: ReactNode }) {
+  return (
+    <div className={`mt-12 rounded-2xl p-8 flex flex-col lg:flex-row lg:items-center gap-6 justify-between ${dark ? "bg-primary" : "bg-secondary"}`}>
+      <div>
+        <h3 className={`font-heading font-semibold text-xl mb-1 ${dark ? "text-white" : "text-foreground"}`}>{title}</h3>
+        <p className={dark ? "text-white/85 text-sm" : "text-muted-foreground"}>{body}</p>
+      </div>
+      <div className="flex flex-col sm:flex-row gap-3 shrink-0">{children}</div>
+    </div>
+  );
+}
+
+function FamilyProgram() {
+  const f = home.family_program;
+  return (
+    <section className="py-24 bg-white" aria-labelledby="family-heading">
+      <Container>
+        <div className="max-w-2xl mb-12">
+          <Eyebrow>{f.section_label}</Eyebrow>
+          <h2 id="family-heading" className={h2}>{f.headline}</h2>
+          <p className="text-muted-foreground text-lg leading-relaxed">{f.body}</p>
+        </div>
+        <CardGrid cards={f.cards} icons={[HandCoins, House, ClipboardCheck, ShieldCheck, CalendarClock, PhoneCall]} cols="lg:grid-cols-3" />
+        <Callout title={f.callout_title} body={f.callout_body} dark>
+          <Button to="/careers" variant="white">{f.callout_secondary}</Button>
+          <Button to="/contact" variant="outline-light">{f.callout_primary}</Button>
+        </Callout>
+      </Container>
+    </section>
+  );
+}
+
+function PrivatePay() {
+  const p = home.private_pay;
+  return (
+    <section className="py-24 bg-muted" aria-labelledby="private-heading">
+      <Container>
+        <div className="max-w-2xl mb-12">
+          <Eyebrow>{p.section_label}</Eyebrow>
+          <h2 id="private-heading" className={h2}>{p.headline}</h2>
+          <p className="text-muted-foreground text-lg leading-relaxed">{p.body}</p>
+        </div>
+        <CardGrid cards={p.cards} icons={[Wallet, CalendarClock, HeartHandshake]} cols="lg:grid-cols-3" />
+        <Callout title={p.callout_title} body={p.callout_body}>
+          <Button to="/contact">{p.callout_primary} <ArrowRight className="w-4 h-4" /></Button>
+          <Button href={site.phoneHref} variant="outline"><Phone className="w-4 h-4" />{site.phone}</Button>
+        </Callout>
+      </Container>
+    </section>
   );
 }
 
@@ -119,7 +200,6 @@ function Trust() {
     <section className="py-24 bg-muted" aria-labelledby="trust-heading">
       <Container className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-start">
         <div>
-          <Eyebrow>{t.section_label}</Eyebrow>
           <h2 id="trust-heading" className={h2}>{t.headline}</h2>
           <p className="text-muted-foreground leading-relaxed mb-10">{t.body}</p>
           <div className="grid grid-cols-2 gap-4">
@@ -138,8 +218,8 @@ function Trust() {
                 {Array.from({ length: 5 }).map((_, i) => <Star key={i} className="w-3.5 h-3.5 fill-primary text-primary" />)}
               </div>
               <p className="text-foreground/80 leading-relaxed mb-4 text-sm italic">"{q.quote}"</p>
-              <footer className="flex items-center gap-2.5">
-                <div className="w-8 h-8 rounded-full bg-primary/15 flex items-center justify-center text-primary font-bold text-xs">{q.author[0]}</div>
+              <footer className="flex items-center gap-3">
+                <img src={`/images/testimonials/${q.author.split(" ")[0].toLowerCase()}.svg`} alt="" width={44} height={44} className="w-11 h-11 rounded-full ring-2 ring-white shadow-sm" loading="lazy" />
                 <div>
                   <cite className="not-italic font-semibold text-foreground text-sm">{q.author}</cite>
                   <p className="text-muted-foreground text-xs">{q.location}</p>

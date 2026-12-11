@@ -1,7 +1,7 @@
 {
   "about": {
     "hero": {
-      "headline": "Home Care Built Different — Because Family Changes Everything",
+      "headline": "Home Care Built Different, Because Family Changes Everything",
       "subheadline": "Vibrant Care was founded on one belief: the people who love a senior most are often the best people to care for them. We built a company around that idea."
     },
     "story": {
@@ -10,37 +10,41 @@
       "paragraphs": [
         {
           "id": "p1",
-          "text": "My name is Robert Gholson, and I founded Vibrant Care because I knew home care could be done better. I spent four years working inside my father's home health care company, and my family has been in this industry for over 25 years. I've seen firsthand what works — and what falls short for families who need real support."
+          "text": "My name is Robert Gholson, and I founded Vibrant Care because I knew home care could be done better. I spent four years working inside my father's home health care company, and my family has been in this industry for over 25 years. I've seen firsthand what works, and what falls short for families who need real support."
         },
         {
           "id": "p2",
-          "text": "What I kept seeing was families already doing the work — adult children, siblings, close relatives showing up every day to care for someone they loved — but receiving nothing for it. I wanted to build something different: a company that pays eligible family members to do what they're already doing, with the training and backing to do it well."
+          "text": "What I kept seeing was families already doing the work: adult children, siblings, close relatives showing up every day to care for someone they loved, but receiving nothing for it. I wanted to build something different: a company that pays eligible family members to do what they're already doing, with the training and backing to do it well."
         },
         {
           "id": "p3",
-          "text": "That's the heart of Vibrant Care. We're not an ordinary home care company. We exist to keep families together, compensate the people doing the work of love, and make sure no senior is left without options. For those without an eligible family caregiver, our professional team brings that same standard of care — so every family has a path forward."
+          "text": "That's the heart of Vibrant Care. We're not an ordinary home care company. We exist to keep families together, compensate the people doing the work of love, and make sure no senior is left without options. For those without an eligible family caregiver, our professional team brings that same standard of care, so every family has a path forward."
         }
-      ]
+      ],
+      "stat": {
+        "value": "14+",
+        "label": "Years Serving Houston"
+      }
     },
     "mission": {
       "section_label": "Our Mission",
-      "headline": "Keeping Houston Seniors Home — With People They Trust",
-      "statement": "To empower eligible family members with the training, support, and compensation they need to care for their loved ones at home — and to provide trusted professional caregivers for every family that needs one.",
+      "headline": "Keeping Houston Seniors Home With People They Trust",
+      "statement": "To empower eligible family members with the training, support, and compensation they need to care for their loved ones at home, and to provide trusted professional caregivers for every family that needs one.",
       "values": [
         {
           "id": "v1",
           "title": "Built to Be Different",
-          "description": "We didn't set out to be another ordinary home care company. We built Vibrant Care specifically to pay and support the family members who are already showing up — because that's where the best care starts."
+          "description": "We didn't set out to be another ordinary home care company. We built Vibrant Care specifically to pay and support the family members who are already showing up, because that's where the best care starts."
         },
         {
           "id": "v2",
           "title": "Flexible to Fit Your Family",
-          "description": "Every family's situation is different. Whether you want a family member trained and paid to provide care, or you need a trusted professional caregiver to step in — we tailor our support to fit what works best for you."
+          "description": "Every family's situation is different. Whether you want a family member trained and paid to provide care, or you need a trusted professional caregiver to step in, we tailor our support to fit what works best for you."
         },
         {
           "id": "v3",
           "title": "In-Home, on Your Terms",
-          "description": "Care happens in the home your loved one knows and trusts. We work around your schedule, your needs, and your family's comfort — not the other way around."
+          "description": "Care happens in the home your loved one knows and trusts. We work around your schedule, your needs, and your family's comfort, not the other way around."
         },
         {
           "id": "v4",
@@ -49,34 +53,9 @@
         }
       ]
     },
-    "team": {
-      "section_label": "Meet Our Team",
-      "headline": "The People Behind the Program",
-      "subheadline": "Our team guides families through every step — from eligibility and enrollment to training, scheduling, and ongoing support. We're with you from day one.",
-      "members": [
-        {
-          "id": "m1",
-          "name": "Robert Gholson",
-          "role": "Founder & CEO",
-          "bio": "Robert founded Vibrant Care after four years working in his father's home health care company and 25 years of family experience in the industry. He built Vibrant Care to do things differently — putting families first and paying the people who are already showing up."
-        },
-        {
-          "id": "m2",
-          "name": "David Chen",
-          "role": "Director of Caregiver Training",
-          "bio": "David leads our training programs for both family caregivers and professional staff, ensuring every caregiver feels confident, prepared, and supported in their role."
-        },
-        {
-          "id": "m3",
-          "name": "Priya Patel",
-          "role": "Family Enrollment Coordinator",
-          "bio": "Priya helps families understand the eligibility process, walks them through enrollment, and makes sure every caregiver and client is set up for success from the very start."
-        }
-      ]
-    },
     "cta": {
       "headline": "Ready to find out if your family qualifies?",
-      "body": "We'll walk you through the eligibility requirements, answer your questions, and help you get started — at no cost to you.",
+      "body": "We'll walk you through the eligibility requirements, answer your questions, and help you get started, at no cost to you.",
       "button_label": "See If You Qualify",
       "secondary_label": "Call (832) 308-8532"
     }
@@ -87,39 +66,39 @@
       "subheadline": "If you're already caring for an eligible family member, Vibrant Care can train you, support you, and compensate you for the work you're already doing. We also hire professional caregivers for families who need one."
     },
     "why": {
-      "section_label": "Why Join Vibrant Care",
-      "headline": "More Than a Job — A Calling",
-      "body": "Whether you're a family member stepping into a caregiver role or a professional looking for meaningful work, Vibrant Care gives you the tools, training, and support to do it well.",
+      "section_label": "Family Caregiver Program",
+      "headline": "Benefits of Becoming a Paid Family Caregiver",
+      "body": "If you're already caring for an eligible family member, Vibrant Care can help you turn that dedication into a paid role, with full training and support provided at no cost to you.",
       "perks": [
         {
           "id": "pk1",
-          "title": "Compensation for Family Caregivers",
-          "description": "Eligible family members can receive pay for the care they provide — we walk you through every step of the process."
+          "title": "Receive Compensation",
+          "description": "Get paid for the care you are already providing. Eligible family members can receive compensation through approved programs, and we handle all the paperwork."
         },
         {
           "id": "pk2",
           "title": "Free Training Provided",
-          "description": "No experience needed. We provide comprehensive caregiver training at no cost to you before you begin."
+          "description": "No experience necessary. Vibrant Care provides comprehensive caregiver training at no cost before you begin, so you feel confident and prepared."
         },
         {
           "id": "pk3",
-          "title": "Flexible Scheduling",
-          "description": "Care on a schedule that works for your family — full-time, part-time, or as-needed hours available."
+          "title": "Your Loved One Stays Home",
+          "description": "Keep your family member in the comfort and familiarity of their own home, cared for by someone they already know and trust."
         },
         {
           "id": "pk4",
-          "title": "Ongoing Support",
-          "description": "Our care coordinators are available to answer questions, provide guidance, and support you throughout your caregiving journey."
+          "title": "Flexible Hours",
+          "description": "Set a schedule that works for your family. Full-time, part-time, or as-needed. Care on your terms."
         },
         {
           "id": "pk5",
-          "title": "Meaningful Work",
-          "description": "Know that your care is making a real difference — keeping your loved one safe, comfortable, and at home."
+          "title": "Ongoing Support",
+          "description": "You are never on your own. Our care coordinators are available to guide you, answer questions, and support you every step of the way."
         },
         {
           "id": "pk6",
-          "title": "Professional Caregiver Roles",
-          "description": "For experienced caregivers, we offer positions serving clients who don't have eligible family members available."
+          "title": "We Handle Enrollment",
+          "description": "Navigating eligibility and enrollment can feel overwhelming. We walk you through every step from qualification to your first day of paid care."
         }
       ]
     },
@@ -129,22 +108,22 @@
         "title": "Family Caregiver (Paid Program)",
         "type": "Full-time / Part-time",
         "location": "Houston, TX",
-        "description": "Are you caring for an eligible family member? Vibrant Care can enroll you in our paid family caregiver program. We provide all required training and ongoing support — no prior experience necessary.",
+        "description": "Are you caring for an eligible family member? Vibrant Care can enroll you in our paid family caregiver program. We provide all required training and ongoing support, and no prior experience is necessary.",
         "requirements": [
           {
-            "id": "r1",
+            "id": "fr1",
             "text": "Must be an eligible family member of the person receiving care"
           },
           {
-            "id": "r2",
+            "id": "fr2",
             "text": "Client must qualify for home care services under HHSC guidelines"
           },
           {
-            "id": "r3",
-            "text": "No prior caregiving experience required — training is provided"
+            "id": "fr3",
+            "text": "No prior caregiving experience required; training is provided"
           },
           {
-            "id": "r4",
+            "id": "fr4",
             "text": "Must pass background check"
           }
         ]
@@ -154,11 +133,11 @@
         "title": "Personal Care Attendant (PCA)",
         "type": "Full-time / Part-time",
         "location": "Houston, TX (Multiple Areas)",
-        "description": "Provide personal care, companionship, and daily living assistance to clients who do not have an eligible family caregiver. We train you — no certification required to apply.",
+        "description": "Provide personal care, companionship, and daily living assistance to clients who do not have an eligible family caregiver. We train you. No certification required to apply.",
         "requirements": [
           {
             "id": "r5",
-            "text": "No prior certification required — we provide full training"
+            "text": "No prior certification required; we provide full training"
           },
           {
             "id": "r6",
@@ -241,10 +220,10 @@
   },
   "home": {
     "hero": {
-      "headline": "Compassionate Care, Right at Home in Houston",
-      "subheadline": "We believe family makes the best caregivers. Vibrant Care supports you every step of the way in caring for your loved one at home — keeping them safe, comfortable, and surrounded by the people they trust most.",
-      "cta_primary": "See If You Qualify",
-      "cta_secondary": "Become a Family Caregiver",
+      "headline": "Trusted Home Care for Houston Seniors",
+      "subheadline": "Vibrant Care brings compassionate, professional caregivers right to your door, so your loved one can stay safe, comfortable, and independent at home.",
+      "cta_primary": "Request a Free Consultation",
+      "cta_secondary": "View Our Services",
       "trust_badges": [
         {
           "id": "tb1",
@@ -262,23 +241,95 @@
           "id": "tb4",
           "label": "Available 24/7"
         }
+      ],
+      "bullets": [
+        "Personal care, companionship, and daily living support",
+        "Background-checked, trained caregivers you can trust",
+        "Flexible scheduling: a few hours a week or full-time",
+        "Private pay and most major insurance plans accepted"
       ]
+    },
+    "family_program": {
+      "section_label": "Texas HHSC Program",
+      "headline": "Family Caregiver Program",
+      "body": "Did you know eligible family members can get paid to care for their loved one at home? Vibrant Care helps Houston families enroll in the Texas HHSC Community Attendant Services program.",
+      "cards": [
+        {
+          "id": "fp1",
+          "title": "Get Paid to Care",
+          "description": "Qualified family members, including children, siblings, grandchildren, and other relatives, can receive a paycheck for the care they already provide."
+        },
+        {
+          "id": "fp2",
+          "title": "Care at Home",
+          "description": "Your loved one stays in the comfort of their own home, cared for by someone they already know and trust."
+        },
+        {
+          "id": "fp3",
+          "title": "We Handle Enrollment",
+          "description": "Our team guides you through every step of the HHSC application process, from eligibility checks to paperwork and approval."
+        },
+        {
+          "id": "fp4",
+          "title": "Medicaid Funded",
+          "description": "The program is funded through Medicaid, so there is no out-of-pocket cost to the family for approved care hours."
+        },
+        {
+          "id": "fp5",
+          "title": "Flexible Scheduling",
+          "description": "Care hours are built around your family schedule: mornings, evenings, or throughout the day as needed."
+        },
+        {
+          "id": "fp6",
+          "title": "Free Consultation",
+          "description": "Not sure if you qualify? Call us for a free, no-obligation consultation and we will walk you through the eligibility requirements."
+        }
+      ],
+      "callout_title": "Think you or a family member may qualify?",
+      "callout_body": "Call us at (832) 308-8532 or request a free consultation, and we will check eligibility at no cost.",
+      "callout_secondary": "Learn More",
+      "callout_primary": "Free Consultation"
+    },
+    "private_pay": {
+      "section_label": "Flexible Payment Options",
+      "headline": "Private Pay: Care on Your Terms",
+      "body": "Not everyone qualifies for Medicaid, and that's okay. Vibrant Care proudly serves private-pay clients who want high-quality, personalized home care without waiting on insurance approvals.",
+      "cards": [
+        {
+          "id": "pp1",
+          "title": "No Insurance Required",
+          "description": "Pay directly and skip the paperwork. We work with you to build a care plan that fits your budget and schedule."
+        },
+        {
+          "id": "pp2",
+          "title": "Flexible Scheduling",
+          "description": "Choose the hours and frequency that work for your family, from a few hours a week to full-time daily support."
+        },
+        {
+          "id": "pp3",
+          "title": "Same High-Quality Care",
+          "description": "Every private-pay client receives the same compassionate, professional care we provide to all Vibrant Care families."
+        }
+      ],
+      "callout_title": "Ready to get started with private pay?",
+      "callout_body": "Call us or request a free consultation, and we'll walk you through your options.",
+      "callout_primary": "Request a Free Consultation"
     },
     "how_it_works": {
       "headline": "Getting started is simple",
-      "subheadline": "Whether you're a family member becoming a paid caregiver or a family looking for professional care — we make every step easy.",
+      "subheadline": "Whether you're paying privately or covered by insurance, we make every step easy for your family.",
       "family_steps": [
         {
           "id": "fs1",
           "number": "01",
           "title": "Free Enrollment Call",
-          "description": "Call us or fill out our form. We'll confirm your loved one's eligibility, answer every question, and walk you through the paid family caregiver program — no pressure, no obligation."
+          "description": "Call us or fill out our form. We'll confirm your loved one's eligibility, answer every question, and walk you through the paid family caregiver program. No pressure, no obligation."
         },
         {
           "id": "fs2",
           "number": "02",
           "title": "Training & Paperwork",
-          "description": "We handle all the enrollment paperwork and provide free training so you're fully prepared and certified to care for your loved one — on your schedule."
+          "description": "We handle all the enrollment paperwork and provide free training so you're fully prepared and certified to care for your loved one, on your schedule."
         },
         {
           "id": "fs3",
@@ -292,13 +343,13 @@
           "id": "ps1",
           "number": "01",
           "title": "Free Consultation",
-          "description": "Call us or fill out our form. We'll listen to your family's needs, answer every question, and explain exactly how Vibrant Care works — no pressure, no obligation."
+          "description": "Call us or fill out our form. We'll listen to your family's needs, answer every question, and explain exactly how Vibrant Care works. No pressure, no obligation."
         },
         {
           "id": "ps2",
           "number": "02",
           "title": "Personalized Care Plan",
-          "description": "We create a custom care plan tailored to your loved one's schedule, preferences, and health needs — then hand-match them with the right professional caregiver."
+          "description": "We create a custom care plan tailored to your loved one's schedule, preferences, and health needs, then hand-match them with the right professional caregiver."
         },
         {
           "id": "ps3",
@@ -310,9 +361,8 @@
       "cta_label": "Start with a Free Consultation"
     },
     "trust": {
-      "section_label": "Why Families Choose Us",
       "headline": "Houston Families Trust Vibrant Care",
-      "body": "We know choosing home care for someone you love is one of the most important decisions you'll ever make. Whether it's a family member stepping into a paid caregiver role or a trusted professional we place in the home — every Vibrant Care caregiver is carefully screened, trained, and matched to your family's unique needs. We go beyond ordinary home care to make sure every family has a solution that truly fits.",
+      "body": "We know choosing home care for someone you love is one of the most important decisions you'll ever make. Every Vibrant Care caregiver is carefully screened, trained, and matched to your family's unique needs. Whether you're paying privately or covered by insurance, we go beyond ordinary home care to make sure every family has a solution that truly fits.",
       "stats": [
         {
           "id": "st1",
@@ -338,9 +388,9 @@
       "testimonials": [
         {
           "id": "tm1",
-          "quote": "I had no idea I could get paid to care for my mom. Vibrant Care walked me through everything, provided the training, and now I'm her official caregiver. It's changed our lives.",
+          "quote": "From the very first call, Vibrant Care made us feel like family. They found us a caregiver who truly connects with my mother. It's made all the difference.",
           "author": "Sarah M.",
-          "location": "Houston, TX — Family Caregiver"
+          "location": "Houston, TX"
         },
         {
           "id": "tm2",
@@ -350,7 +400,7 @@
         },
         {
           "id": "tm3",
-          "quote": "The caregiving team is exceptional. Having someone we trust care for my husband at home has made all the difference — we're grateful every day.",
+          "quote": "The caregiving team is exceptional. Having someone we trust care for my husband at home has made all the difference. We're grateful every day.",
           "author": "Linda T.",
           "location": "The Woodlands, TX"
         }
@@ -358,7 +408,7 @@
     },
     "cta": {
       "headline": "Your loved one deserves the best care Houston has to offer.",
-      "body": "Let's talk about what Vibrant Care can do for your family. A free consultation is just one call away — no pressure, no obligation, just a caring conversation.",
+      "body": "Let's talk about what Vibrant Care can do for your family. A free consultation is just one call away. No pressure, no obligation, just a caring conversation.",
       "button_label": "Request a Free Consultation",
       "secondary_label": "Call (832) 308-8532"
     }
@@ -366,180 +416,18 @@
   "services": {
     "hero": {
       "headline": "Compassionate Care, Close to Home",
-      "subheadline": "From personal care to companionship and daily support — our caregivers are here to help Houston seniors live safely, comfortably, and with dignity."
+      "subheadline": "From personal care to companionship and daily support, our caregivers are here to help Houston seniors live safely, comfortably, and with dignity."
     },
     "intro": {
       "headline": "What Caregivers Do Every Day",
-      "body": "Our caregivers aren't just helpers — they're trusted companions who show up with warmth, skill, and genuine care. From the moment they arrive, your loved one is in good hands."
+      "body": "Our caregivers aren't just helpers; they're trusted companions who show up with warmth, skill, and genuine care. From the moment they arrive, your loved one is in good hands."
     },
-    "family_services": [
-      {
-        "id": "fs1",
-        "title": "Personal Care",
-        "tagline": "Dignity in every detail",
-        "description": "As a paid family caregiver, you'll assist your loved one with the personal care they need every day — with the comfort of knowing it's someone they already trust. Vibrant Care trains you on everything.",
-        "duties": [
-          {
-            "id": "fd1",
-            "text": "Bathing and showering assistance"
-          },
-          {
-            "id": "fd2",
-            "text": "Dressing and grooming support"
-          },
-          {
-            "id": "fd3",
-            "text": "Toileting and incontinence care"
-          },
-          {
-            "id": "fd4",
-            "text": "Oral hygiene and skincare"
-          },
-          {
-            "id": "fd5",
-            "text": "Mobility and transfer assistance"
-          },
-          {
-            "id": "fd6",
-            "text": "Morning and bedtime routines"
-          }
-        ]
-      },
-      {
-        "id": "fs2",
-        "title": "Companionship & Social Interaction",
-        "tagline": "Connection that brightens every day",
-        "description": "Family caregivers provide the most meaningful companionship of all. You'll spend quality time with your loved one — sharing meals, conversations, and activities — while getting compensated for your time.",
-        "duties": [
-          {
-            "id": "fd7",
-            "text": "Conversation and emotional support"
-          },
-          {
-            "id": "fd8",
-            "text": "Accompanying to appointments"
-          },
-          {
-            "id": "fd9",
-            "text": "Games, hobbies, and activities"
-          },
-          {
-            "id": "fd10",
-            "text": "Reading and storytelling"
-          },
-          {
-            "id": "fd11",
-            "text": "Community outings and errands"
-          },
-          {
-            "id": "fd12",
-            "text": "Reducing isolation and loneliness"
-          }
-        ]
-      },
-      {
-        "id": "fs3",
-        "title": "Meal Preparation & Grocery Shopping",
-        "tagline": "Nourishment made with love",
-        "description": "You already cook for your family — now you can get paid for it. Family caregivers help plan and prepare nutritious meals tailored to their loved one's dietary needs and preferences.",
-        "duties": [
-          {
-            "id": "fd13",
-            "text": "Meal planning and preparation"
-          },
-          {
-            "id": "fd14",
-            "text": "Grocery shopping and errands"
-          },
-          {
-            "id": "fd15",
-            "text": "Special diet and nutrition support"
-          },
-          {
-            "id": "fd16",
-            "text": "Hydration reminders"
-          },
-          {
-            "id": "fd17",
-            "text": "Kitchen safety and cleanliness"
-          },
-          {
-            "id": "fd18",
-            "text": "Snack and supplement preparation"
-          }
-        ]
-      },
-      {
-        "id": "fs4",
-        "title": "Supervision & Safety",
-        "tagline": "Peace of mind around the clock",
-        "description": "As a family caregiver, you provide the watchful eye your loved one needs to stay safe at home. Vibrant Care trains you to recognize risks and respond with confidence.",
-        "duties": [
-          {
-            "id": "fd19",
-            "text": "Fall prevention and monitoring"
-          },
-          {
-            "id": "fd20",
-            "text": "Medication reminders"
-          },
-          {
-            "id": "fd21",
-            "text": "Emergency response readiness"
-          },
-          {
-            "id": "fd22",
-            "text": "Cognitive and memory support"
-          },
-          {
-            "id": "fd23",
-            "text": "Home safety assessments"
-          },
-          {
-            "id": "fd24",
-            "text": "Overnight supervision when needed"
-          }
-        ]
-      },
-      {
-        "id": "fs5",
-        "title": "Light Housekeeping",
-        "tagline": "A clean home, a clear mind",
-        "description": "Keeping a tidy, comfortable home is part of great caregiving. Family caregivers assist with light housekeeping tasks that help their loved one live in a safe, pleasant environment.",
-        "duties": [
-          {
-            "id": "fd25",
-            "text": "Vacuuming, sweeping, and mopping"
-          },
-          {
-            "id": "fd26",
-            "text": "Laundry and linen changes"
-          },
-          {
-            "id": "fd27",
-            "text": "Dishes and kitchen tidying"
-          },
-          {
-            "id": "fd28",
-            "text": "Trash removal"
-          },
-          {
-            "id": "fd29",
-            "text": "Organizing living spaces"
-          },
-          {
-            "id": "fd30",
-            "text": "Light dusting and surface cleaning"
-          }
-        ]
-      }
-    ],
     "services": [
       {
         "id": "s1",
         "title": "Personal Care",
         "tagline": "Dignity in every detail",
-        "description": "We believe personal care is about more than just getting through the morning routine — it's about helping your loved one feel their very best. Our caregivers provide gentle, respectful assistance with all aspects of personal hygiene and daily living.",
+        "description": "We believe personal care is about more than just getting through the morning routine; it's about helping your loved one feel their very best. Our caregivers provide gentle, respectful assistance with all aspects of personal hygiene and daily living.",
         "duties": [
           {
             "id": "d1",
@@ -571,7 +459,7 @@
         "id": "s2",
         "title": "Companionship & Social Interaction",
         "tagline": "Connection that brightens every day",
-        "description": "Loneliness is one of the greatest challenges seniors face. Our caregivers bring genuine warmth, conversation, and engagement — turning ordinary days into meaningful ones. We match caregivers to your loved one's personality and interests.",
+        "description": "Loneliness is one of the greatest challenges seniors face. Our caregivers bring genuine warmth, conversation, and engagement, turning ordinary days into meaningful ones. We match caregivers to your loved one's personality and interests.",
         "duties": [
           {
             "id": "d7",
@@ -603,103 +491,167 @@
         "id": "s3",
         "title": "Meal Prep & Grocery Shopping",
         "tagline": "Nourishing meals, every single day",
-        "description": "Good nutrition is the foundation of good health. Our caregivers plan, shop for, and prepare fresh, balanced meals tailored to your loved one's dietary needs and personal preferences — making mealtime something to look forward to.",
+        "description": "Good nutrition is the foundation of good health. Our caregivers plan, shop for, and prepare fresh, balanced meals tailored to your loved one's dietary needs and personal preferences.",
         "duties": [
           {
-            "id": "d13",
-            "text": "Nutritious meal planning and preparation"
+            "id": "d3-1",
+            "text": "Meal planning and preparation"
           },
           {
-            "id": "d14",
-            "text": "Grocery shopping and errand runs"
+            "id": "d3-2",
+            "text": "Grocery shopping and errands"
           },
           {
-            "id": "d15",
-            "text": "Accommodating dietary restrictions and preferences"
+            "id": "d3-3",
+            "text": "Special diet and nutrition support"
           },
           {
-            "id": "d16",
-            "text": "Breakfast, lunch, dinner, and snacks"
+            "id": "d3-4",
+            "text": "Hydration reminders"
           },
           {
-            "id": "d17",
-            "text": "Kitchen cleanup after meals"
+            "id": "d3-5",
+            "text": "Kitchen safety and cleanliness"
           },
           {
-            "id": "d18",
-            "text": "Monitoring food intake and appetite changes"
+            "id": "d3-6",
+            "text": "Snack and supplement preparation"
           }
         ]
       },
       {
         "id": "s5",
         "title": "Supervision & Safety",
-        "tagline": "Peace of mind, around the clock",
-        "description": "For families who need reassurance that their loved one is safe at home, our supervision and safety service provides attentive, watchful care throughout the day. Our caregivers monitor well-being, prevent accidents, and respond quickly so your family can breathe easier.",
+        "tagline": "Peace of mind around the clock",
+        "description": "Keeping your loved one safe at home requires constant awareness and quick thinking. Our caregivers are trained to identify risks, prevent accidents, and respond calmly in any situation.",
         "duties": [
           {
-            "id": "d25",
-            "text": "Continuous in-home supervision and monitoring"
+            "id": "d4-1",
+            "text": "Fall prevention and monitoring"
           },
           {
-            "id": "d26",
-            "text": "Fall prevention and hazard awareness"
+            "id": "d4-2",
+            "text": "Medication reminders"
           },
           {
-            "id": "d27",
-            "text": "Medication reminders and adherence support"
+            "id": "d4-3",
+            "text": "Emergency response readiness"
           },
           {
-            "id": "d28",
-            "text": "Emergency response and family communication"
+            "id": "d4-4",
+            "text": "Cognitive and memory support"
           },
           {
-            "id": "d29",
-            "text": "Wandering prevention for memory care clients"
+            "id": "d4-5",
+            "text": "Home safety assessments"
           },
           {
-            "id": "d30",
-            "text": "Regular wellness check-ins and status updates"
+            "id": "d4-6",
+            "text": "Overnight supervision when needed"
           }
         ]
       },
       {
         "id": "s4",
         "title": "Light Housekeeping",
-        "tagline": "A clean, safe, comfortable home",
-        "description": "A tidy home is a safe home. Our caregivers take care of the everyday household tasks that can become difficult or overwhelming, so your loved one can relax in a clean, organized environment without worry.",
+        "tagline": "A clean home, a clear mind",
+        "description": "A tidy, organized home makes a real difference in how seniors feel day to day. Our caregivers handle light housekeeping tasks so your loved one can enjoy a safe, comfortable living environment.",
         "duties": [
           {
-            "id": "d19",
+            "id": "d5-1",
             "text": "Vacuuming, sweeping, and mopping"
           },
           {
-            "id": "d20",
-            "text": "Laundry, folding, and putting away"
+            "id": "d5-2",
+            "text": "Laundry and linen changes"
           },
           {
-            "id": "d21",
-            "text": "Dishes and kitchen cleaning"
+            "id": "d5-3",
+            "text": "Dishes and kitchen tidying"
           },
           {
-            "id": "d22",
-            "text": "Bathroom and bedroom tidying"
+            "id": "d5-4",
+            "text": "Trash removal"
           },
           {
-            "id": "d23",
-            "text": "Trash removal and recycling"
+            "id": "d5-5",
+            "text": "Organizing living spaces"
           },
           {
-            "id": "d24",
-            "text": "Organizing and decluttering as needed"
+            "id": "d5-6",
+            "text": "Light dusting and surface cleaning"
+          }
+        ]
+      },
+      {
+        "id": "s6",
+        "title": "Alzheimer's & Dementia Care",
+        "tagline": "Patience, structure, and compassion",
+        "description": "Caring for a loved one with Alzheimer's or dementia requires a special kind of patience and understanding. Our caregivers are trained in memory care techniques to provide a calm, structured environment that reduces confusion and promotes dignity.",
+        "duties": [
+          {
+            "id": "d6-1",
+            "text": "Gentle reminders and daily orientation support"
+          },
+          {
+            "id": "d6-2",
+            "text": "Safe wandering prevention"
+          },
+          {
+            "id": "d6-3",
+            "text": "Cognitive engagement activities"
+          },
+          {
+            "id": "d6-4",
+            "text": "Behavioral support and de-escalation"
+          },
+          {
+            "id": "d6-5",
+            "text": "Consistent daily structure and routine"
+          },
+          {
+            "id": "d6-6",
+            "text": "Family communication and caregiver guidance"
+          }
+        ]
+      },
+      {
+        "id": "s7",
+        "title": "Post-Surgery Care",
+        "tagline": "Recover safely, recover at home",
+        "description": "Coming home after surgery is a critical time. Our caregivers provide the hands-on support needed to help your loved one recover comfortably and safely, reducing the risk of complications and hospital readmissions.",
+        "duties": [
+          {
+            "id": "d7-1",
+            "text": "Assistance with mobility and transfers"
+          },
+          {
+            "id": "d7-2",
+            "text": "Medication reminders and schedule tracking"
+          },
+          {
+            "id": "d7-3",
+            "text": "Wound care observation and reporting"
+          },
+          {
+            "id": "d7-4",
+            "text": "Transportation to follow-up appointments"
+          },
+          {
+            "id": "d7-5",
+            "text": "Meal preparation for recovery diets"
+          },
+          {
+            "id": "d7-6",
+            "text": "Companionship and emotional support during recovery"
           }
         ]
       }
     ],
     "cta": {
-      "headline": "Ready to find the right care for your family?",
-      "body": "Every family's needs are different. Let's have a conversation about what would work best for your loved one — no pressure, no obligation.",
-      "button_label": "Get a Free Consultation",
+      "headline": "Ready to get started?",
+      "body": "Contact us today for a free consultation and let us help you find the right care for your loved one.",
+      "button_label": "Request a Free Consultation",
       "secondary_label": "Call (832) 308-8532"
     }
   }
