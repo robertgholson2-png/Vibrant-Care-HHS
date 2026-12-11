@@ -67,9 +67,17 @@ function Insurers() {
     <div className="bg-background border-b border-border overflow-hidden py-4 px-4">
       <p className="text-center text-[11px] font-semibold uppercase tracking-widest text-primary mb-3">Insurances We Accept</p>
       <div className="relative overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_6%,black_94%,transparent)]">
-        <div className="flex gap-5 w-max animate-marquee motion-reduce:animate-none">
-          {insurers.map((n) => <Item key={n.name} {...n} />)}
-          {insurers.map((n) => <Item key={`${n.name}-dup`} {...n} hidden />)}
+        {/* Two identical halves, each wide enough to cover any screen; sliding by exactly half loops with no gap. */}
+        <div className="flex w-max animate-marquee motion-reduce:animate-none">
+          {[0, 1].map((half) => (
+            <div key={half} className="flex shrink-0" aria-hidden={half === 1}>
+              {Array.from({ length: 4 }).flatMap((_, r) =>
+                insurers.map((n) => (
+                  <div key={`${r}-${n.name}`} className="pr-5 shrink-0"><Item {...n} hidden={half === 1 || r > 0} /></div>
+                )),
+              )}
+            </div>
+          ))}
         </div>
       </div>
     </div>
