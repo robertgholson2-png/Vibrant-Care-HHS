@@ -28,6 +28,7 @@ Import this repo in Vercel. It detects Vite automatically (build: `npm run build
 - **Photos:** `public/images/*.jpg` are the Getty stock photos from the GoDaddy site. Confirm with GoDaddy that the license covers hosting them elsewhere, or replace them.
 - **Social links:** fill in `site.social` in `src/content/site.ts`. Icons appear only once a URL is set.
 - **Contact and job forms:** both post to `api/contact.js`, a Vercel function that emails the office through [Resend](https://resend.com). In Vercel, set `RESEND_API_KEY` (required), and optionally `FORM_TO_EMAIL` (defaults to admin@vibrantcare.health) and `FORM_FROM_EMAIL` (once vibrantcare.health is verified in Resend).
+- **Testimonial avatars:** `public/images/testimonials/*.svg` are generic illustrations (Personas by Draftbit via DiceBear, CC BY 4.0; credited on the Terms page), so no real client is pictured.
 - **Two service photos:** Alzheimer's & Dementia Care and Post-Surgery Care reuse other photos until the live site's images are copied over.
 - **Privacy Policy / Terms:** `src/pages/Legal.tsx` holds placeholder text.
 - **Check facts:** the live copy says both "Serving Houston Since 2010" and "3+ Years in Houston". Confirm the team members on the About page are real.

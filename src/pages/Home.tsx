@@ -212,8 +212,8 @@ function Trust() {
                 {Array.from({ length: 5 }).map((_, i) => <Star key={i} className="w-3.5 h-3.5 fill-primary text-primary" />)}
               </div>
               <p className="text-foreground/80 leading-relaxed mb-4 text-sm italic">"{q.quote}"</p>
-              <footer className="flex items-center gap-2.5">
-                <div className="w-8 h-8 rounded-full bg-primary/15 flex items-center justify-center text-primary font-bold text-xs">{q.author[0]}</div>
+              <footer className="flex items-center gap-3">
+                <img src={`/images/testimonials/${q.author.split(" ")[0].toLowerCase()}.svg`} alt="" width={44} height={44} className="w-11 h-11 rounded-full ring-2 ring-white shadow-sm" loading="lazy" />
                 <div>
                   <cite className="not-italic font-semibold text-foreground text-sm">{q.author}</cite>
                   <p className="text-muted-foreground text-xs">{q.location}</p>
