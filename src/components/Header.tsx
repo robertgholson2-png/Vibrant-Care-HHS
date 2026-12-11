@@ -13,7 +13,7 @@ export function Header() {
     `text-sm transition-colors hover:text-primary ${isActive ? "text-primary font-semibold" : "font-medium text-foreground/70"}`;
 
   return (
-    <header className="fixed top-0 inset-x-0 z-50 bg-white border-b border-border shadow-sm">
+    <header className="fixed top-0 inset-x-0 z-50 transition-all duration-300 bg-background/95 backdrop-blur-sm">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between h-16">
         <Link to="/" aria-label={`${site.legalName} home`}><Logo /></Link>
         <nav aria-label="Main navigation" className="hidden md:flex items-center gap-7">
