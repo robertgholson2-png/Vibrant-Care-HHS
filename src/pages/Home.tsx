@@ -1,9 +1,10 @@
 import { useState } from "react";
-import { ArrowRight, CircleCheckBig, Star } from "lucide-react";
+import type { ReactNode } from "react";
+import { ArrowRight, CalendarClock, CircleCheckBig, ClipboardCheck, HandCoins, HeartHandshake, House, Phone, ShieldCheck, Star, Wallet } from "lucide-react";
 import { Button } from "../components/Button";
 import { CtaSplit } from "../components/CtaSplit";
 import { Container, Eyebrow, h2 } from "../components/Section";
-import { heroBullets, images, insurers, pages, site } from "../content/site";
+import { images, insurers, pages, site } from "../content/site";
 
 const home = pages.home;
 
@@ -12,6 +13,8 @@ export default function Home() {
     <>
       <Hero />
       <Insurers />
+      <FamilyProgram />
+      <PrivatePay />
       <HowItWorks />
       <Trust />
       <CtaSplit cta={home.cta} />
@@ -38,7 +41,7 @@ function Hero() {
           <h1 className="text-white mb-4 leading-tight font-semibold text-[clamp(2.5rem,5vw,4rem)]">{home.hero.headline}</h1>
           <p className="text-white/70 leading-relaxed mb-5 max-w-md">{home.hero.subheadline}</p>
           <ul className="flex flex-col gap-2 mb-8 max-w-sm">
-            {heroBullets.map((b) => (
+            {home.hero.bullets.map((b) => (
               <li key={b} className="flex items-start gap-2.5 text-sm text-white/80">
                 <CircleCheckBig className="w-4 h-4 text-accent shrink-0 mt-0.5" />{b}
               </li>
@@ -46,7 +49,7 @@ function Hero() {
           </ul>
           <div className="flex flex-col sm:flex-row gap-3">
             <Button to="/contact">{home.hero.cta_primary} <ArrowRight className="w-4 h-4" /></Button>
-            <Button to="/careers" variant="outline-light">{home.hero.cta_secondary}</Button>
+            <Button to="/services" variant="outline-light">{home.hero.cta_secondary}</Button>
           </div>
         </div>
       </Container>
@@ -71,6 +74,75 @@ function Insurers() {
         </div>
       </div>
     </div>
+  );
+}
+
+function CardGrid({ cards, icons, cols }: { cards: { id: string; title: string; description: string }[]; icons: typeof Phone[]; cols: string }) {
+  return (
+    <div className={`grid grid-cols-1 md:grid-cols-2 ${cols} gap-6`}>
+      {cards.map((c, i) => {
+        const Icon = icons[i % icons.length];
+        return (
+          <div key={c.id} className="bg-card rounded-2xl border border-border p-7 hover:shadow-md transition-shadow">
+            <div className="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center mb-4"><Icon className="w-6 h-6 text-primary" /></div>
+            <h3 className="text-foreground font-semibold mb-2 text-lg">{c.title}</h3>
+            <p className="text-muted-foreground text-sm leading-relaxed">{c.description}</p>
+          </div>
+        );
+      })}
+    </div>
+  );
+}
+
+function Callout({ title, body, children }: { title: string; body: string; children: ReactNode }) {
+  return (
+    <div className="mt-12 rounded-2xl bg-secondary p-8 flex flex-col lg:flex-row lg:items-center gap-6 justify-between">
+      <div>
+        <h3 className="text-foreground font-semibold text-xl mb-1">{title}</h3>
+        <p className="text-muted-foreground">{body}</p>
+      </div>
+      <div className="flex flex-col sm:flex-row gap-3 shrink-0">{children}</div>
+    </div>
+  );
+}
+
+function FamilyProgram() {
+  const f = home.family_program;
+  return (
+    <section className="py-24 bg-white" aria-labelledby="family-heading">
+      <Container>
+        <div className="max-w-2xl mb-12">
+          <Eyebrow>{f.section_label}</Eyebrow>
+          <h2 id="family-heading" className={h2}>{f.headline}</h2>
+          <p className="text-muted-foreground text-lg leading-relaxed">{f.body}</p>
+        </div>
+        <CardGrid cards={f.cards} icons={[HandCoins, House, ClipboardCheck, ShieldCheck, CalendarClock, HeartHandshake]} cols="lg:grid-cols-3" />
+        <Callout title={f.callout_title} body={f.callout_body}>
+          <Button to="/careers" variant="outline">{f.callout_secondary}</Button>
+          <Button to="/contact">{f.callout_primary} <ArrowRight className="w-4 h-4" /></Button>
+        </Callout>
+      </Container>
+    </section>
+  );
+}
+
+function PrivatePay() {
+  const p = home.private_pay;
+  return (
+    <section className="py-24 bg-muted" aria-labelledby="private-heading">
+      <Container>
+        <div className="max-w-2xl mb-12">
+          <Eyebrow>{p.section_label}</Eyebrow>
+          <h2 id="private-heading" className={h2}>{p.headline}</h2>
+          <p className="text-muted-foreground text-lg leading-relaxed">{p.body}</p>
+        </div>
+        <CardGrid cards={p.cards} icons={[Wallet, CalendarClock, HeartHandshake]} cols="lg:grid-cols-3" />
+        <Callout title={p.callout_title} body={p.callout_body}>
+          <Button to="/contact">{p.callout_primary} <ArrowRight className="w-4 h-4" /></Button>
+          <Button href={site.phoneHref} variant="outline"><Phone className="w-4 h-4" />{site.phone}</Button>
+        </Callout>
+      </Container>
+    </section>
   );
 }
 

@@ -29,6 +29,9 @@ export const images = {
     s3: "/images/services-meal-prep.jpg",
     s4: "/images/services-housekeeping.jpg",
     s5: "/images/services-supervision-safety.jpg",
+    // TODO: swap in the live site photos for these two once downloaded.
+    s6: "/images/about-story.jpg",
+    s7: "/images/home-cta-split.jpg",
   } as Record<string, string>,
 };
 
@@ -38,13 +41,6 @@ export const nav = [
   { to: "/about", label: "About" },
   { to: "/careers", label: "Careers" },
   { to: "/contact", label: "Contact" },
-];
-
-export const heroBullets = [
-  "Eligible family members can participate in our paid caregiver program",
-  "Training & support provided — no experience needed",
-  "Flexible hours that work around your schedule",
-  "No eligible family member? We also provide professional caregivers.",
 ];
 
 export const insurers = [
@@ -64,8 +60,12 @@ export const footerServices = [
   { id: "s4", label: "Light Housekeeping" },
 ];
 
-// Sends a form as an email draft. The live site posts to a GoDaddy-hosted API that won't exist on Vercel.
-export function openEmail(subject: string, fields: Record<string, FormDataEntryValue | null>) {
-  const body = Object.entries(fields).map(([k, v]) => `${k}: ${v ?? ""}`).join("\n");
-  window.location.href = `mailto:${site.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+// Sends a form to the /api/contact function, which emails it to the office.
+export async function sendForm(kind: "contact" | "application", fields: Record<string, FormDataEntryValue | null>) {
+  const res = await fetch("/api/contact", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ kind, fields }),
+  });
+  if (!res.ok) throw new Error(`Form failed (${res.status})`);
 }

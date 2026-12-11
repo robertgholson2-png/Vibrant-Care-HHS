@@ -1,7 +1,7 @@
 import { useState, type FormEvent } from "react";
 import { Clock, HeartHandshake, Mail, MapPin, Phone } from "lucide-react";
 import { Container, h2 } from "../components/Section";
-import { openEmail, pages, site } from "../content/site";
+import { sendForm, pages, site } from "../content/site";
 
 const c = pages.contact;
 const field = "w-full rounded-lg border border-border bg-white px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-primary";
@@ -9,14 +9,22 @@ const field = "w-full rounded-lg border border-border bg-white px-4 py-2.5 text-
 export default function Contact() {
   const [sent, setSent] = useState(false);
 
-  function onSubmit(e: FormEvent<HTMLFormElement>) {
+  const [status, setStatus] = useState<"idle" | "sending" | "error">("idle");
+
+  async function onSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
     const d = new FormData(e.currentTarget);
-    openEmail(`Consultation request — ${d.get("care")}`, {
-      Name: d.get("name"), Email: d.get("email"), Phone: d.get("phone"), Support: d.get("care"), Message: d.get("message"),
-    });
-    setSent(true);
+    setStatus("sending");
+    try {
+      await sendForm("contact", {
+        Name: d.get("name"), Email: d.get("email"), Phone: d.get("phone"), Support: d.get("care"), Message: d.get("message"), company: d.get("company"),
+      });
+      setSent(true);
+    } catch {
+      setStatus("error");
+    }
   }
+
 
   return (
     <section className="pt-32 pb-24 bg-background">
@@ -53,21 +61,23 @@ export default function Contact() {
           <p className="text-muted-foreground mb-7">{c.form.body}</p>
           {sent ? (
             <div className="rounded-xl bg-secondary p-6 text-center text-foreground font-medium leading-relaxed">
-              {c.form.success_message} If your email app didn't open, call us at {site.phone}.
+              {c.form.success_message}
             </div>
           ) : (
             <form onSubmit={onSubmit} className="grid gap-5">
+              <input name="company" tabIndex={-1} autoComplete="off" className="hidden" aria-hidden />
               <label className="grid gap-1.5 text-sm font-semibold">{c.form.name_label}<input name="name" required className={field} autoComplete="name" /></label>
               <div className="grid sm:grid-cols-2 gap-5">
                 <label className="grid gap-1.5 text-sm font-semibold">{c.form.email_label}<input name="email" type="email" required className={field} autoComplete="email" /></label>
                 <label className="grid gap-1.5 text-sm font-semibold">{c.form.phone_label}<input name="phone" type="tel" className={field} autoComplete="tel" /></label>
               </div>
               <label className="grid gap-1.5 text-sm font-semibold">{c.form.care_label}
-                <select name="care" className={field}>{c.form.care_options.map((o) => <option key={o}>{o}</option>)}</select>
+                <select name="care" required defaultValue="" className={field}><option value="" disabled>Select an option</option>{c.form.care_options.map((o) => <option key={o}>{o}</option>)}</select>
               </label>
               <label className="grid gap-1.5 text-sm font-semibold">{c.form.message_label}<textarea name="message" rows={5} className={field} /></label>
               <p className="text-xs text-muted-foreground">Please don't include medical details here — we'll discuss those privately.</p>
-              <button type="submit" className="w-full h-11 rounded-full bg-primary hover:bg-primary/90 text-primary-foreground font-semibold">{c.form.submit_label}</button>
+              <button type="submit" className="w-full h-11 rounded-full bg-primary hover:bg-primary/90 text-primary-foreground font-semibold" disabled={status === "sending"}>{status === "sending" ? "Sending…" : c.form.submit_label}</button>
+              {status === "error" && <p role="alert" className="text-sm text-red-700 text-center">Sorry, that didn't go through. Please call us at {site.phone} or email {site.email}.</p>}
             </form>
           )}
         </div>

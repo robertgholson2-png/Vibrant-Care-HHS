@@ -44,28 +44,6 @@ export default function About() {
         </Container>
       </section>
 
-      <section className="py-24 bg-white">
-        <Container>
-          <div className="max-w-3xl mb-12">
-            <Eyebrow>{about.team.section_label}</Eyebrow>
-            <h2 className={h2}>{about.team.headline}</h2>
-            <p className="text-muted-foreground leading-relaxed">{about.team.subheadline}</p>
-          </div>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            {about.team.members.map((m) => (
-              <div key={m.id} className="bg-card rounded-2xl p-7 border border-border">
-                <div className="w-14 h-14 rounded-full bg-primary/10 flex items-center justify-center mb-4 text-primary font-heading font-bold text-lg">
-                  {m.name.split(" ").map((w) => w[0]).join("")}
-                </div>
-                <h3 className="font-semibold text-lg">{m.name}</h3>
-                <p className="text-primary text-sm font-semibold mb-3">{m.role}</p>
-                <p className="text-muted-foreground text-sm leading-relaxed">{m.bio}</p>
-              </div>
-            ))}
-          </div>
-        </Container>
-      </section>
-
       <CtaSplit cta={about.cta} />
     </>
   );

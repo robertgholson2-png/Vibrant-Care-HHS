@@ -1,24 +1,32 @@
 import { useState, type FormEvent } from "react";
 import { Briefcase, CalendarClock, CircleCheckBig, GraduationCap, HandCoins, HeartHandshake, LifeBuoy, MapPin, UserCheck } from "lucide-react";
 import { Container, Eyebrow, PageHero, h2 } from "../components/Section";
-import { images, openEmail, pages } from "../content/site";
+import { images, pages, sendForm, site } from "../content/site";
 
 const careers = pages.careers;
-const perkIcons = [HandCoins, GraduationCap, CalendarClock, LifeBuoy, HeartHandshake, UserCheck];
+const perkIcons = [HandCoins, GraduationCap, HeartHandshake, CalendarClock, LifeBuoy, UserCheck];
 const field = "w-full rounded-lg border border-border bg-white px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-primary";
 
 export default function Careers() {
   const [sent, setSent] = useState(false);
 
-  function onSubmit(e: FormEvent<HTMLFormElement>) {
+  const [status, setStatus] = useState<"idle" | "sending" | "error">("idle");
+
+  async function onSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
     const d = new FormData(e.currentTarget);
-    openEmail(`Job application — ${d.get("position")}`, {
-      Name: d.get("name"), Email: d.get("email"), Phone: d.get("phone"),
-      Position: d.get("position"), Experience: d.get("experience"), Message: d.get("message"),
-    });
-    setSent(true);
+    setStatus("sending");
+    try {
+      await sendForm("application", {
+        Name: d.get("name"), Email: d.get("email"), Phone: d.get("phone"),
+      Position: d.get("position"), Experience: d.get("experience"), Availability: d.get("availability"), Message: d.get("message"), company: d.get("company"),
+      });
+      setSent(true);
+    } catch {
+      setStatus("error");
+    }
   }
+
 
   return (
     <>
@@ -80,29 +88,40 @@ export default function Careers() {
           {sent ? (
             <div className="rounded-2xl bg-secondary p-8 text-center">
               <h3 className="font-semibold text-xl mb-2">{careers.form.success_title}</h3>
-              <p className="text-foreground/80">Your email app should have opened with your application. Send it to finish applying. {careers.form.success_body}</p>
+              <p className="text-foreground/80">{careers.form.success_body}</p>
             </div>
           ) : (
             <form onSubmit={onSubmit} className="bg-card border border-border rounded-2xl p-6 sm:p-9 grid gap-5 shadow-sm">
+              <input name="company" tabIndex={-1} autoComplete="off" className="hidden" aria-hidden />
+              <label className="grid gap-1.5 text-sm font-semibold">Full Name *<input name="name" required className={field} autoComplete="name" /></label>
               <div className="grid sm:grid-cols-2 gap-5">
-                <label className="grid gap-1.5 text-sm font-semibold">Full name<input name="name" required className={field} autoComplete="name" /></label>
-                <label className="grid gap-1.5 text-sm font-semibold">Phone<input name="phone" type="tel" required className={field} autoComplete="tel" /></label>
+                <label className="grid gap-1.5 text-sm font-semibold">Email Address *<input name="email" type="email" required className={field} autoComplete="email" /></label>
+                <label className="grid gap-1.5 text-sm font-semibold">Phone Number *<input name="phone" type="tel" required className={field} autoComplete="tel" /></label>
               </div>
-              <label className="grid gap-1.5 text-sm font-semibold">Email<input name="email" type="email" required className={field} autoComplete="email" /></label>
+              <label className="grid gap-1.5 text-sm font-semibold">Position of Interest *
+                <select name="position" required defaultValue="" className={field}>
+                  <option value="" disabled>Select a position</option>
+                  {careers.openings.map((j) => <option key={j.id}>{j.title}</option>)}
+                  <option>Open to Any Role</option>
+                </select>
+              </label>
               <div className="grid sm:grid-cols-2 gap-5">
-                <label className="grid gap-1.5 text-sm font-semibold">Position
-                  <select name="position" className={field}>{careers.openings.map((j) => <option key={j.id}>{j.title}</option>)}</select>
-                </label>
-                <label className="grid gap-1.5 text-sm font-semibold">Experience
+                <label className="grid gap-1.5 text-sm font-semibold">Years of Experience
                   <select name="experience" className={field}>
-                    <option>No experience (will train)</option><option>Less than 1 year</option><option>1–3 years</option><option>3+ years</option>
+                    <option>No experience (will train)</option><option>Less than 1 year</option><option>1–3 years</option><option>3–5 years</option><option>5+ years</option>
+                  </select>
+                </label>
+                <label className="grid gap-1.5 text-sm font-semibold">Availability
+                  <select name="availability" className={field}>
+                    <option>Full-time</option><option>Part-time</option><option>Weekends only</option><option>Flexible</option>
                   </select>
                 </label>
               </div>
-              <label className="grid gap-1.5 text-sm font-semibold">Tell us about yourself
+              <label className="grid gap-1.5 text-sm font-semibold">Tell Us About Yourself
                 <textarea name="message" rows={5} className={field} placeholder="Share a little about your caregiving experience and why you want to join Vibrant Care…" />
               </label>
-              <button type="submit" className="w-full h-11 rounded-full bg-primary hover:bg-primary/90 text-primary-foreground font-semibold shadow-md">Submit Application</button>
+              <button type="submit" className="w-full h-11 rounded-full bg-primary hover:bg-primary/90 text-primary-foreground font-semibold shadow-md" disabled={status === "sending"}>{status === "sending" ? "Sending…" : "Submit Application"}</button>
+              {status === "error" && <p role="alert" className="text-sm text-red-700 text-center">Sorry, that didn't go through. Please call us at {site.phone} or email {site.email}.</p>}
               <p className="text-xs text-muted-foreground text-center">By submitting, you agree to be contacted by Vibrant Care regarding your application.</p>
             </form>
           )}
