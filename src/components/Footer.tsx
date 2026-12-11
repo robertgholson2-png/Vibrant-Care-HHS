@@ -50,8 +50,8 @@ export function Footer() {
           <h3 className="font-sans text-xs font-semibold uppercase tracking-widest mb-5 text-white/40">Contact Us</h3>
           <ul className="flex flex-col gap-4 text-sm text-white/60">
             <li className="flex gap-3"><MapPin className="w-4 h-4 mt-0.5 shrink-0 text-accent" /><span>{site.address[0]}<br />{site.address[1]}</span></li>
-            <li className="flex gap-3"><Phone className="w-4 h-4 shrink-0 text-accent" /><a href={site.phoneHref} className="hover:text-white">{site.phone}</a></li>
-            <li className="flex gap-3"><Mail className="w-4 h-4 shrink-0 text-accent" /><a href={`mailto:${site.email}`} className="hover:text-white">{site.email}</a></li>
+            <li className="flex gap-3"><Phone className="w-4 h-4 mt-0.5 shrink-0 text-accent" /><a href={site.phoneHref} className="hover:text-white">{site.phone}</a></li>
+            <li className="flex gap-3"><Mail className="w-4 h-4 mt-0.5 shrink-0 text-accent" /><span className="flex flex-col gap-1">{site.emails.map((e) => <a key={e} href={`mailto:${e}`} className="hover:text-white">{e}</a>)}</span></li>
             <li className="flex gap-3"><Clock className="w-4 h-4 mt-0.5 shrink-0 text-accent" /><span>{site.hours[0]}<br />{site.hours[1]}</span></li>
           </ul>
         </div>

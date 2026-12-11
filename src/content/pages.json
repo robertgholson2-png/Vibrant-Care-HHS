@@ -253,32 +253,38 @@
         {
           "id": "fp1",
           "title": "Get Paid to Care",
-          "description": "Qualified family members — children, siblings, grandchildren, and other relatives — can receive a paycheck for the care they already provide."
+          "description": "Qualified family members — children, siblings, grandchildren, and other relatives — can receive a paycheck for the care they already provide.",
+          "emoji": "💰"
         },
         {
           "id": "fp2",
           "title": "Care at Home",
-          "description": "Your loved one stays in the comfort of their own home, cared for by someone they already know and trust."
+          "description": "Your loved one stays in the comfort of their own home, cared for by someone they already know and trust.",
+          "emoji": "🏠"
         },
         {
           "id": "fp3",
           "title": "We Handle Enrollment",
-          "description": "Our team guides you through every step of the HHSC application process from eligibility checks to paperwork and approval."
+          "description": "Our team guides you through every step of the HHSC application process — from eligibility checks to paperwork and approval.",
+          "emoji": "📋"
         },
         {
           "id": "fp4",
           "title": "Medicaid Funded",
-          "description": "The program is funded through Medicaid, so there is no out-of-pocket cost to the family for approved care hours."
+          "description": "The program is funded through Medicaid, so there is no out-of-pocket cost to the family for approved care hours.",
+          "emoji": "✅"
         },
         {
           "id": "fp5",
           "title": "Flexible Scheduling",
-          "description": "Care hours are built around your family schedule — mornings, evenings, or throughout the day as needed."
+          "description": "Care hours are built around your family schedule — mornings, evenings, or throughout the day as needed.",
+          "emoji": "🤝"
         },
         {
           "id": "fp6",
           "title": "Free Consultation",
-          "description": "Not sure if you qualify? Call us for a free, no-obligation consultation and we will walk you through the eligibility requirements."
+          "description": "Not sure if you qualify? Call us for a free, no-obligation consultation and we will walk you through the eligibility requirements.",
+          "emoji": "📞"
         }
       ],
       "callout_title": "Think you or a family member may qualify?",

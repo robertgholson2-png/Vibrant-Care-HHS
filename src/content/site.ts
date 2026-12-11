@@ -8,6 +8,7 @@ export const site = {
   phone: "(832) 308-8532",
   phoneHref: "tel:+18323088532",
   email: "admin@vibrantcare.health",
+  emails: ["admin@vibrantcare.health", "Rgholson@vibrantcare.health", "ar@vibrantcare.health", "ap@vibrantcare.health"],
   address: ["1 Riverway Dr #1700", "Houston, TX 77056"],
   hours: ["Mon – Fri: 8am – 6pm", "24/7 Care Available"],
   taglines: ["Compassionate Care", "Vibrant Lives", "Better Together"],

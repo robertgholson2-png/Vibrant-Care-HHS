@@ -77,16 +77,18 @@ function Insurers() {
   );
 }
 
-function CardGrid({ cards, icons, cols }: { cards: { id: string; title: string; description: string }[]; icons: typeof Phone[]; cols: string }) {
+function CardGrid({ cards, icons, cols }: { cards: { id: string; title: string; description: string; emoji?: string }[]; icons: typeof Phone[]; cols: string }) {
   return (
     <div className={`grid grid-cols-1 md:grid-cols-2 ${cols} gap-6`}>
       {cards.map((c, i) => {
         const Icon = icons[i % icons.length];
         return (
           <div key={c.id} className="bg-card rounded-2xl border border-border p-7 hover:shadow-md transition-shadow">
-            <div className="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center mb-4"><Icon className="w-6 h-6 text-primary" /></div>
-            <h3 className="text-foreground font-semibold mb-2 text-lg">{c.title}</h3>
-            <p className="text-muted-foreground text-sm leading-relaxed">{c.description}</p>
+            {c.emoji
+              ? <div className="text-3xl leading-none mb-5" aria-hidden>{c.emoji}</div>
+              : <div className="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center mb-4"><Icon className="w-6 h-6 text-primary" /></div>}
+            <h3 className="text-foreground font-heading font-semibold mb-3 text-lg">{c.title}</h3>
+            <p className={`${c.emoji ? "text-primary" : "text-muted-foreground"} text-sm leading-relaxed`}>{c.description}</p>
           </div>
         );
       })}
@@ -94,12 +96,12 @@ function CardGrid({ cards, icons, cols }: { cards: { id: string; title: string; 
   );
 }
 
-function Callout({ title, body, children }: { title: string; body: string; children: ReactNode }) {
+function Callout({ title, body, dark, children }: { title: string; body: string; dark?: boolean; children: ReactNode }) {
   return (
-    <div className="mt-12 rounded-2xl bg-secondary p-8 flex flex-col lg:flex-row lg:items-center gap-6 justify-between">
+    <div className={`mt-12 rounded-2xl p-8 flex flex-col lg:flex-row lg:items-center gap-6 justify-between ${dark ? "bg-primary" : "bg-secondary"}`}>
       <div>
-        <h3 className="text-foreground font-semibold text-xl mb-1">{title}</h3>
-        <p className="text-muted-foreground">{body}</p>
+        <h3 className={`font-heading font-semibold text-xl mb-1 ${dark ? "text-white" : "text-foreground"}`}>{title}</h3>
+        <p className={dark ? "text-white/85 text-sm" : "text-muted-foreground"}>{body}</p>
       </div>
       <div className="flex flex-col sm:flex-row gap-3 shrink-0">{children}</div>
     </div>
@@ -117,9 +119,9 @@ function FamilyProgram() {
           <p className="text-muted-foreground text-lg leading-relaxed">{f.body}</p>
         </div>
         <CardGrid cards={f.cards} icons={[HandCoins, House, ClipboardCheck, ShieldCheck, CalendarClock, HeartHandshake]} cols="lg:grid-cols-3" />
-        <Callout title={f.callout_title} body={f.callout_body}>
-          <Button to="/careers" variant="outline">{f.callout_secondary}</Button>
-          <Button to="/contact">{f.callout_primary} <ArrowRight className="w-4 h-4" /></Button>
+        <Callout title={f.callout_title} body={f.callout_body} dark>
+          <Button to="/careers" variant="white">{f.callout_secondary}</Button>
+          <Button to="/contact" variant="outline-light">{f.callout_primary}</Button>
         </Callout>
       </Container>
     </section>
