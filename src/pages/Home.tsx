@@ -118,7 +118,7 @@ function Callout({ title, body, dark, children }: { title: string; body: string;
 function FamilyProgram() {
   const f = home.family_program;
   return (
-    <section className="py-24 bg-white" aria-labelledby="family-heading">
+    <section className="py-20 bg-secondary/30" aria-labelledby="family-heading">
       <Container>
         <div className="max-w-2xl mb-12">
           <Eyebrow>{f.section_label}</Eyebrow>
@@ -138,7 +138,7 @@ function FamilyProgram() {
 function PrivatePay() {
   const p = home.private_pay;
   return (
-    <section className="py-24 bg-muted" aria-labelledby="private-heading">
+    <section className="py-16 bg-background" aria-labelledby="private-heading">
       <Container>
         <div className="max-w-2xl mb-12">
           <Eyebrow>{p.section_label}</Eyebrow>

@@ -17,7 +17,7 @@ export default function Services() {
           <p className="text-muted-foreground max-w-2xl mx-auto leading-relaxed">{svc.intro.body}</p>
         </Container>
       </section>
-      <div className="bg-white">
+      <div className="bg-background">
         <Container>
           {list.map((s, i) => (
             <article key={s.id} id={s.id} className="scroll-mt-20 grid grid-cols-1 lg:grid-cols-2 gap-12 items-center py-20 border-b border-border last:border-0">
@@ -39,7 +39,7 @@ export default function Services() {
           ))}
         </Container>
       </div>
-      <CtaSplit cta={svc.cta} />
+      <CtaSplit cta={svc.cta} muted />
     </>
   );
 }

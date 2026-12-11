@@ -27,11 +27,16 @@ export default function Contact() {
 
 
   return (
-    <section className="pt-32 pb-24 bg-background">
+    <>
+    <section className="bg-muted pt-36 pb-20 sm:pb-28">
+      <Container className="max-w-3xl text-center">
+        <h1 className={`${h2} text-[clamp(2.25rem,4.5vw,3.5rem)]`}>{c.hero.headline}</h1>
+        <p className="text-muted-foreground text-lg leading-relaxed">{c.hero.body}</p>
+      </Container>
+    </section>
+    <section className="py-20 sm:py-24 bg-background">
       <Container className="grid grid-cols-1 lg:grid-cols-2 gap-14">
         <div>
-          <h1 className={`${h2} text-[clamp(2.25rem,4.5vw,3.5rem)]`}>{c.hero.headline}</h1>
-          <p className="text-muted-foreground text-lg leading-relaxed mb-10">{c.hero.body}</p>
           <h2 className="font-semibold text-xl mb-5">{c.details.title}</h2>
           {[
             { Icon: MapPin, t: c.details.service_area_title, b: <>{c.details.service_area_body}</> },
@@ -73,5 +78,6 @@ export default function Contact() {
         </div>
       </Container>
     </section>
+    </>
   );
 }

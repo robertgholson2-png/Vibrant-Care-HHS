@@ -11,7 +11,7 @@ export default function About() {
     <>
       <PageHero title={about.hero.headline} intro={about.hero.subheadline} image={images.aboutHero} alt="Vibrant Care team with senior clients" />
 
-      <section className="py-24 bg-white">
+      <section className="py-24 bg-background">
         <Container className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
           <div>
             <Eyebrow>{about.story.section_label}</Eyebrow>
@@ -50,7 +50,7 @@ export default function About() {
         </Container>
       </section>
 
-      <CtaSplit cta={about.cta} />
+      <CtaSplit cta={about.cta} muted />
     </>
   );
 }
