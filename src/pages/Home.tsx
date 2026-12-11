@@ -120,7 +120,7 @@ function FamilyProgram() {
   return (
     <section className="py-14 md:py-20 bg-secondary/30" aria-labelledby="family-heading">
       <Container>
-        <div className="max-w-2xl mb-12">
+        <div className="max-w-2xl mx-auto text-center mb-12">
           <Eyebrow>{f.section_label}</Eyebrow>
           <h2 id="family-heading" className={h2}>{f.headline}</h2>
           <p className="text-muted-foreground text-lg leading-relaxed">{f.body}</p>
@@ -140,7 +140,7 @@ function PrivatePay() {
   return (
     <section className="py-12 md:py-16 bg-background" aria-labelledby="private-heading">
       <Container>
-        <div className="max-w-2xl mb-12">
+        <div className="max-w-2xl mx-auto text-center mb-12">
           <Eyebrow>{p.section_label}</Eyebrow>
           <h2 id="private-heading" className={h2}>{p.headline}</h2>
           <p className="text-muted-foreground text-lg leading-relaxed">{p.body}</p>
@@ -162,11 +162,11 @@ function HowItWorks() {
   return (
     <section className="py-16 md:py-24 bg-white" aria-labelledby="how-heading">
       <Container>
-        <div className="mb-10">
+        <div className="mb-10 text-center">
           <h2 id="how-heading" className={h2}>{h.headline}</h2>
-          <p className="text-muted-foreground text-lg max-w-xl">{h.subheadline}</p>
+          <p className="text-muted-foreground text-lg max-w-xl mx-auto">{h.subheadline}</p>
         </div>
-        <div role="tablist" className="flex flex-wrap gap-2 mb-12">
+        <div role="tablist" className="flex flex-wrap justify-center gap-2 mb-12">
           {([["family", "Family Caregiver Program"], ["professional", "Professional Caregiver"]] as const).map(([id, label]) => (
             <button key={id} role="tab" aria-selected={tab === id} onClick={() => setTab(id)}
               className={`px-5 py-2.5 rounded-full text-sm font-semibold transition-colors ${tab === id ? "bg-primary text-primary-foreground shadow-md" : "bg-muted text-muted-foreground hover:bg-secondary"}`}>
@@ -177,7 +177,7 @@ function HowItWorks() {
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8 relative">
           <div className="hidden md:block absolute top-10 left-[calc(16.67%+1rem)] right-[calc(16.67%+1rem)] h-px bg-border" aria-hidden />
           {list.map((s) => (
-            <div key={s.id} className="relative flex flex-col">
+            <div key={s.id} className="relative flex flex-col items-center text-center">
               <div className="w-14 h-14 md:w-20 md:h-20 rounded-2xl bg-primary flex items-center justify-center mb-4 md:mb-6 shadow-md">
                 <span className="text-primary-foreground font-bold text-xl font-heading">{s.number}</span>
               </div>
@@ -186,7 +186,7 @@ function HowItWorks() {
             </div>
           ))}
         </div>
-        <div className="mt-12">
+        <div className="mt-12 flex justify-center">
           <Button to="/contact">{h.cta_label} <ArrowRight className="w-4 h-4" /></Button>
         </div>
       </Container>
