@@ -2,7 +2,6 @@ import { useEffect } from "react";
 import { Route, Routes, useLocation } from "react-router-dom";
 import { Header } from "./components/Header";
 import { Footer } from "./components/Footer";
-import { MobileCallBar } from "./components/MobileCallBar";
 import Home from "./pages/Home";
 import Services from "./pages/Services";
 import About from "./pages/About";
@@ -31,7 +30,7 @@ function ScrollManager() {
 
 export default function App() {
   return (
-    <div className="min-h-screen flex flex-col pb-[calc(4.5rem+env(safe-area-inset-bottom))] md:pb-0">
+    <div className="min-h-screen flex flex-col">
       <ScrollManager />
       <Header />
       <main className="flex-1">
@@ -47,7 +46,6 @@ export default function App() {
         </Routes>
       </main>
       <Footer />
-      <MobileCallBar />
     </div>
   );
 }

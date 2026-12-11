@@ -29,7 +29,7 @@ function Hero() {
         <img src={images.homeHero} alt="Caregiver helping an elderly woman at home" className="w-full h-full object-cover" width={1920} height={1080} fetchPriority="high" />
         <div className="absolute inset-0 bg-gradient-to-r from-gray-900/80 via-gray-900/50 to-transparent" />
       </div>
-      <Container className="relative z-10 py-16 md:py-24 w-full">
+      <Container className="relative z-10 py-24 w-full">
         <div className="max-w-xl">
           <p className="flex flex-wrap items-center gap-x-2 mb-5 text-[11px] font-semibold tracking-[0.2em] uppercase text-white/60">
             {site.taglines.map((t, i) => (
@@ -59,8 +59,8 @@ function Hero() {
 
 function Insurers() {
   const Item = ({ name, logo, hidden }: { name: string; logo: string; hidden?: boolean }) => (
-    <div aria-hidden={hidden} className="flex items-center justify-center shrink-0 bg-white border border-border rounded-xl shadow-sm w-[150px] h-[64px] sm:w-[200px] sm:h-[84px] px-4 py-2 sm:px-5 sm:py-3">
-      <img src={logo} alt={hidden ? "" : name} className="max-h-[40px] sm:max-h-[52px] max-w-full object-contain" loading="lazy" />
+    <div aria-hidden={hidden} className="flex items-center justify-center shrink-0 bg-white border border-border rounded-xl shadow-sm w-[200px] h-[84px] px-5 py-3">
+      <img src={logo} alt={hidden ? "" : name} className="max-h-[52px] max-w-full object-contain" loading="lazy" />
     </div>
   );
   return (
@@ -90,8 +90,8 @@ function CardGrid({ cards, icons, cols }: { cards: { id: string; title: string; 
       {cards.map((c, i) => {
         const Icon = icons[i % icons.length];
         return (
-          <div key={c.id} className="bg-card rounded-2xl border border-border p-5 sm:p-7 hover:shadow-md transition-shadow">
-            <div className={`w-12 h-12 sm:w-14 sm:h-14 rounded-2xl ring-1 flex items-center justify-center mb-4 sm:mb-5 ${tones[i % tones.length]}`} aria-hidden>
+          <div key={c.id} className="bg-card rounded-2xl border border-border p-7 hover:shadow-md transition-shadow">
+            <div className={`w-14 h-14 rounded-2xl ring-1 flex items-center justify-center mb-5 ${tones[i % tones.length]}`} aria-hidden>
               <Icon className="w-7 h-7" strokeWidth={1.75} />
             </div>
             <h3 className="text-foreground font-heading font-semibold mb-3 text-lg">{c.title}</h3>
@@ -105,7 +105,7 @@ function CardGrid({ cards, icons, cols }: { cards: { id: string; title: string; 
 
 function Callout({ title, body, dark, children }: { title: string; body: string; dark?: boolean; children: ReactNode }) {
   return (
-    <div className={`mt-10 md:mt-12 rounded-2xl p-6 md:p-8 flex flex-col lg:flex-row lg:items-center gap-6 justify-between ${dark ? "bg-primary" : "bg-secondary"}`}>
+    <div className={`mt-12 rounded-2xl p-8 flex flex-col lg:flex-row lg:items-center gap-6 justify-between ${dark ? "bg-primary" : "bg-secondary"}`}>
       <div>
         <h3 className={`font-heading font-semibold text-xl mb-1 ${dark ? "text-white" : "text-foreground"}`}>{title}</h3>
         <p className={dark ? "text-white/85 text-sm" : "text-muted-foreground"}>{body}</p>
@@ -118,9 +118,9 @@ function Callout({ title, body, dark, children }: { title: string; body: string;
 function FamilyProgram() {
   const f = home.family_program;
   return (
-    <section className="py-14 md:py-20 bg-secondary/30" aria-labelledby="family-heading">
+    <section className="py-20 bg-secondary/30" aria-labelledby="family-heading">
       <Container>
-        <div className="max-w-2xl mx-auto text-center mb-12">
+        <div className="max-w-2xl mb-12">
           <Eyebrow>{f.section_label}</Eyebrow>
           <h2 id="family-heading" className={h2}>{f.headline}</h2>
           <p className="text-muted-foreground text-lg leading-relaxed">{f.body}</p>
@@ -138,9 +138,9 @@ function FamilyProgram() {
 function PrivatePay() {
   const p = home.private_pay;
   return (
-    <section className="py-12 md:py-16 bg-background" aria-labelledby="private-heading">
+    <section className="py-16 bg-background" aria-labelledby="private-heading">
       <Container>
-        <div className="max-w-2xl mx-auto text-center mb-12">
+        <div className="max-w-2xl mb-12">
           <Eyebrow>{p.section_label}</Eyebrow>
           <h2 id="private-heading" className={h2}>{p.headline}</h2>
           <p className="text-muted-foreground text-lg leading-relaxed">{p.body}</p>
@@ -160,13 +160,13 @@ function HowItWorks() {
   const [tab, setTab] = useState<"family" | "professional">("family");
   const list = tab === "family" ? h.family_steps : h.professional_steps;
   return (
-    <section className="py-16 md:py-24 bg-white" aria-labelledby="how-heading">
+    <section className="py-24 bg-white" aria-labelledby="how-heading">
       <Container>
-        <div className="mb-10 text-center">
+        <div className="mb-10">
           <h2 id="how-heading" className={h2}>{h.headline}</h2>
-          <p className="text-muted-foreground text-lg max-w-xl mx-auto">{h.subheadline}</p>
+          <p className="text-muted-foreground text-lg max-w-xl">{h.subheadline}</p>
         </div>
-        <div role="tablist" className="flex flex-wrap justify-center gap-2 mb-12">
+        <div role="tablist" className="flex flex-wrap gap-2 mb-12">
           {([["family", "Family Caregiver Program"], ["professional", "Professional Caregiver"]] as const).map(([id, label]) => (
             <button key={id} role="tab" aria-selected={tab === id} onClick={() => setTab(id)}
               className={`px-5 py-2.5 rounded-full text-sm font-semibold transition-colors ${tab === id ? "bg-primary text-primary-foreground shadow-md" : "bg-muted text-muted-foreground hover:bg-secondary"}`}>
@@ -177,8 +177,8 @@ function HowItWorks() {
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8 relative">
           <div className="hidden md:block absolute top-10 left-[calc(16.67%+1rem)] right-[calc(16.67%+1rem)] h-px bg-border" aria-hidden />
           {list.map((s) => (
-            <div key={s.id} className="relative flex flex-col items-center text-center">
-              <div className="w-14 h-14 md:w-20 md:h-20 rounded-2xl bg-primary flex items-center justify-center mb-4 md:mb-6 shadow-md">
+            <div key={s.id} className="relative flex flex-col">
+              <div className="w-20 h-20 rounded-2xl bg-primary flex items-center justify-center mb-6 shadow-md">
                 <span className="text-primary-foreground font-bold text-xl font-heading">{s.number}</span>
               </div>
               <h3 className="text-foreground font-semibold mb-3 text-xl">{s.title}</h3>
@@ -186,7 +186,7 @@ function HowItWorks() {
             </div>
           ))}
         </div>
-        <div className="mt-12 flex justify-center">
+        <div className="mt-12">
           <Button to="/contact">{h.cta_label} <ArrowRight className="w-4 h-4" /></Button>
         </div>
       </Container>
@@ -197,7 +197,7 @@ function HowItWorks() {
 function Trust() {
   const t = home.trust;
   return (
-    <section className="py-16 md:py-24 bg-muted" aria-labelledby="trust-heading">
+    <section className="py-24 bg-muted" aria-labelledby="trust-heading">
       <Container className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-start">
         <div>
           <h2 id="trust-heading" className={h2}>{t.headline}</h2>

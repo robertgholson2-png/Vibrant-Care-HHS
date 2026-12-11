@@ -10,7 +10,7 @@ export function PageHero({ title, intro, image, alt, children }: { title: string
     <section className="relative pt-16 overflow-hidden">
       <img src={image} alt={alt} className="absolute inset-0 w-full h-full object-cover" />
       <div className="absolute inset-0 bg-gradient-to-r from-gray-900/80 via-gray-900/55 to-gray-900/20" />
-      <Container className="relative py-16 md:py-32">
+      <Container className="relative py-24 md:py-32">
         <h1 className="text-white font-semibold mb-4 max-w-3xl leading-tight text-[clamp(2.25rem,4.5vw,3.5rem)]">{title}</h1>
         <p className="text-white/75 text-lg max-w-2xl leading-relaxed">{intro}</p>
         {children && <div className="mt-8">{children}</div>}

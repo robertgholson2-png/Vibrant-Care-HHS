@@ -20,7 +20,7 @@ export default function Services() {
       <div className="bg-background">
         <Container>
           {list.map((s, i) => (
-            <article key={s.id} id={s.id} className="scroll-mt-20 grid grid-cols-1 lg:grid-cols-2 gap-8 md:gap-12 items-center py-12 md:py-20 border-b border-border last:border-0">
+            <article key={s.id} id={s.id} className="scroll-mt-20 grid grid-cols-1 lg:grid-cols-2 gap-12 items-center py-20 border-b border-border last:border-0">
               <div className={i % 2 ? "lg:order-2" : ""}>
                 <img src={images.services[s.id]} alt={s.title} className="rounded-2xl w-full aspect-[4/3] object-cover" loading="lazy" />
               </div>
