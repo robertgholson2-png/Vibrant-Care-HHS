@@ -1,5 +1,5 @@
 import { useState, type FormEvent } from "react";
-import { Briefcase, CalendarClock, CircleCheckBig, GraduationCap, HandCoins, HeartHandshake, LifeBuoy, MapPin, UserCheck } from "lucide-react";
+import { ArrowRight, Briefcase, ChevronDown, CalendarClock, CircleCheckBig, GraduationCap, HandCoins, HeartHandshake, LifeBuoy, MapPin, UserCheck } from "lucide-react";
 import { Container, Eyebrow, PageHero, h2, tones } from "../components/Section";
 import { images, pages, sendForm, site } from "../content/site";
 
@@ -9,6 +9,7 @@ const field = "w-full rounded-lg border border-border bg-white px-4 py-2.5 text-
 
 export default function Careers() {
   const [sent, setSent] = useState(false);
+  const [open, setOpen] = useState(0);
 
   const [status, setStatus] = useState<"idle" | "sending" | "error">("idle");
 
@@ -30,9 +31,11 @@ export default function Careers() {
 
   return (
     <>
-      <PageHero title={careers.hero.headline} intro={careers.hero.subheadline} image={images.careersHero} alt="Vibrant Care caregiver team" />
+      <PageHero title={careers.hero.headline} intro={careers.hero.subheadline} image={images.careersHero} alt="Vibrant Care caregiver team">
+        <a href="#apply" className="inline-flex items-center gap-2 h-11 rounded-full px-7 bg-primary hover:bg-primary/90 text-primary-foreground text-sm font-semibold shadow-md">Apply Now <ArrowRight className="w-4 h-4" /></a>
+      </PageHero>
 
-      <section className="py-24 bg-white">
+      <section className="py-24 bg-secondary/30">
         <Container>
           <div className="text-center max-w-2xl mx-auto mb-12">
             <Eyebrow>{careers.why.section_label}</Eyebrow>
@@ -51,35 +54,51 @@ export default function Careers() {
               );
             })}
           </div>
+          <div className="text-center mt-12">
+            <a href="#apply" className="inline-flex items-center gap-2 h-11 rounded-full px-8 bg-primary hover:bg-primary/90 text-primary-foreground text-sm font-semibold shadow-md">Apply for the Family Caregiver Program <ArrowRight className="w-4 h-4" /></a>
+          </div>
         </Container>
       </section>
 
       <section className="py-24 bg-muted">
         <Container>
           <h2 className={`${h2} mb-10`}>Current Openings in Houston</h2>
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-            {careers.openings.map((j) => (
-              <article key={j.id} className="bg-card rounded-2xl border border-border p-7 flex flex-col">
-                <h3 className="text-foreground font-semibold text-lg mb-2">{j.title}</h3>
-                <div className="flex flex-wrap gap-x-4 gap-y-1 mb-4 text-xs text-muted-foreground">
-                  <span className="flex items-center gap-1.5"><Briefcase className="w-3.5 h-3.5" />{j.type}</span>
-                  <span className="flex items-center gap-1.5"><MapPin className="w-3.5 h-3.5" />{j.location}</span>
-                </div>
-                <p className="text-muted-foreground text-sm leading-relaxed mb-5">{j.description}</p>
-                <p className="font-semibold text-foreground text-sm mb-3">Requirements</p>
-                <ul className="flex flex-col gap-2 mb-6">
-                  {j.requirements.map((r) => (
-                    <li key={r.id} className="flex gap-2 text-sm text-foreground/80"><CircleCheckBig className="w-4 h-4 shrink-0 mt-0.5 text-primary" />{r.text}</li>
-                  ))}
-                </ul>
-                <a href="#apply" className="mt-auto inline-flex justify-center h-10 items-center rounded-full border border-primary text-primary text-sm font-semibold hover:bg-primary hover:text-primary-foreground transition-colors">Apply for This Role</a>
-              </article>
-            ))}
+          <div className="flex flex-col gap-4 max-w-4xl">
+            {careers.openings.map((j, idx) => {
+              const isOpen = open === idx;
+              return (
+                <article key={j.id} className="bg-card rounded-2xl border border-border overflow-hidden">
+                  <button type="button" aria-expanded={isOpen} onClick={() => setOpen(isOpen ? -1 : idx)}
+                    className="w-full text-left px-6 py-5 flex items-start justify-between gap-4 hover:bg-muted/40 transition-colors">
+                    <div className="flex-1 min-w-0">
+                      <h3 className="text-foreground font-semibold text-lg mb-2">{j.title}</h3>
+                      <div className="flex flex-wrap gap-3 text-xs text-muted-foreground">
+                        <span className="flex items-center gap-1.5"><Briefcase className="w-3.5 h-3.5 text-primary" />{j.type}</span>
+                        <span className="flex items-center gap-1.5"><MapPin className="w-3.5 h-3.5 text-primary" />{j.location}</span>
+                      </div>
+                    </div>
+                    <ChevronDown className={`w-5 h-5 mt-1 shrink-0 text-primary transition-transform ${isOpen ? "rotate-180" : ""}`} />
+                  </button>
+                  {isOpen && (
+                    <div className="px-6 pb-6 border-t border-border pt-5">
+                      <p className="text-muted-foreground text-sm leading-relaxed mb-5">{j.description}</p>
+                      <p className="font-semibold text-foreground text-sm mb-3">Requirements</p>
+                      <ul className="flex flex-col gap-2 mb-6">
+                        {j.requirements.map((r) => (
+                          <li key={r.id} className="flex gap-2 text-sm text-foreground/80"><CircleCheckBig className="w-4 h-4 shrink-0 mt-0.5 text-primary" />{r.text}</li>
+                        ))}
+                      </ul>
+                      <a href="#apply" className="inline-flex items-center gap-2 h-9 rounded-full px-6 bg-primary hover:bg-primary/90 text-primary-foreground text-sm font-semibold">Apply for This Role <ArrowRight className="w-3.5 h-3.5" /></a>
+                    </div>
+                  )}
+                </article>
+              );
+            })}
           </div>
         </Container>
       </section>
 
-      <section id="apply" className="py-24 bg-white scroll-mt-16">
+      <section id="apply" className="py-24 bg-background scroll-mt-16">
         <Container className="max-w-2xl">
           <div className="text-center mb-10">
             <h2 className={h2}>{careers.form.headline}</h2>

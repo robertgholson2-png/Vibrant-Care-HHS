@@ -5,7 +5,7 @@ export function Container({ children, className = "" }: { children: ReactNode; c
 }
 
 // Photo-backed page header used on inner pages.
-export function PageHero({ title, intro, image, alt }: { title: string; intro: string; image: string; alt: string }) {
+export function PageHero({ title, intro, image, alt, children }: { title: string; intro: string; image: string; alt: string; children?: ReactNode }) {
   return (
     <section className="relative pt-16 overflow-hidden">
       <img src={image} alt={alt} className="absolute inset-0 w-full h-full object-cover" />
@@ -13,6 +13,7 @@ export function PageHero({ title, intro, image, alt }: { title: string; intro: s
       <Container className="relative py-24 md:py-32">
         <h1 className="text-white font-semibold mb-4 max-w-3xl leading-tight text-[clamp(2.25rem,4.5vw,3.5rem)]">{title}</h1>
         <p className="text-white/75 text-lg max-w-2xl leading-relaxed">{intro}</p>
+        {children && <div className="mt-8">{children}</div>}
       </Container>
     </section>
   );

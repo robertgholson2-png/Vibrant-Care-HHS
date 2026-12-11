@@ -5,9 +5,9 @@ import { images, site } from "../content/site";
 
 type Cta = { headline: string; body: string; button_label: string; secondary_label: string };
 
-export function CtaSplit({ cta, image = images.homeCta }: { cta: Cta; image?: string }) {
+export function CtaSplit({ cta, image = images.homeCta, muted }: { cta: Cta; image?: string; muted?: boolean }) {
   return (
-    <section className="py-24 bg-background" aria-labelledby="cta-heading">
+    <section className={muted ? "py-20 bg-muted" : "py-24 bg-background"} aria-labelledby="cta-heading">
       <Container className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
         <div className="rounded-2xl overflow-hidden aspect-[4/3]">
           <img src={image} alt="Senior couple enjoying time at home" className="w-full h-full object-cover" loading="lazy" width={800} height={600} />
