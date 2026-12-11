@@ -62,8 +62,8 @@ export default function Careers() {
 
       <section className="py-16 md:py-24 bg-muted">
         <Container>
-          <h2 className={`${h2} mb-10`}>Current Openings in Houston</h2>
-          <div className="flex flex-col gap-4 max-w-4xl">
+          <h2 className={`${h2} mb-10 text-center`}>Current Openings in Houston</h2>
+          <div className="flex flex-col gap-4 max-w-4xl mx-auto">
             {careers.openings.map((j, idx) => {
               const isOpen = open === idx;
               return (
@@ -98,7 +98,7 @@ export default function Careers() {
         </Container>
       </section>
 
-      <section id="apply" className="py-16 md:py-16 md:py-24 bg-background scroll-mt-16">
+      <section id="apply" className="py-16 md:py-24 bg-background scroll-mt-16">
         <Container className="max-w-2xl">
           <div className="text-center mb-10">
             <h2 className={h2}>{careers.form.headline}</h2>

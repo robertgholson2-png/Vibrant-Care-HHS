@@ -30,7 +30,7 @@ export default function About() {
 
       <section className="py-16 md:py-24 bg-muted">
         <Container>
-          <div className="max-w-3xl mb-12">
+          <div className="max-w-3xl mx-auto text-center mb-12">
             <Eyebrow>{about.mission.section_label}</Eyebrow>
             <h2 className={h2}>{about.mission.headline}</h2>
             <p className="text-foreground/80 text-lg leading-relaxed">{about.mission.statement}</p>
