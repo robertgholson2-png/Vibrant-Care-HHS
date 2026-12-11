@@ -1,6 +1,6 @@
 import { useState, type FormEvent } from "react";
-import { Clock, HeartHandshake, Mail, MapPin, Phone } from "lucide-react";
-import { Container, h2 } from "../components/Section";
+import { HeartHandshake, Mail, MapPin, Phone } from "lucide-react";
+import { Container, h2, tones } from "../components/Section";
 import { sendForm, pages, site } from "../content/site";
 
 const c = pages.contact;
@@ -33,24 +33,14 @@ export default function Contact() {
           <h1 className={`${h2} text-[clamp(2.25rem,4.5vw,3.5rem)]`}>{c.hero.headline}</h1>
           <p className="text-muted-foreground text-lg leading-relaxed mb-10">{c.hero.body}</p>
           <h2 className="font-semibold text-xl mb-5">{c.details.title}</h2>
-          <ul className="flex flex-col gap-5 mb-10">
-            {[
-              { Icon: Phone, body: <a href={site.phoneHref} className="text-muted-foreground hover:text-primary">{site.phone}</a> },
-              { Icon: Mail, body: <a href={`mailto:${c.details.email}`} className="text-muted-foreground hover:text-primary">{c.details.email}</a> },
-              { Icon: MapPin, body: <span className="text-muted-foreground">{site.address.join(", ")}</span> },
-              { Icon: Clock, body: <span className="text-muted-foreground">{site.hours.join(" · ")}</span> },
-            ].map(({ Icon, body }, i) => (
-              <li key={i} className="flex items-center gap-4">
-                <span className="w-10 h-10 shrink-0 rounded-full bg-secondary text-primary grid place-items-center"><Icon className="w-4 h-4" /></span>{body}
-              </li>
-            ))}
-          </ul>
           {[
-            { Icon: MapPin, t: c.details.service_area_title, b: c.details.service_area_body },
-            { Icon: HeartHandshake, t: c.details.consultation_title, b: c.details.consultation_body },
-          ].map(({ Icon, t, b }) => (
+            { Icon: MapPin, t: c.details.service_area_title, b: <>{c.details.service_area_body}</> },
+            { Icon: Phone, t: "Call us", b: <a href={site.phoneHref} className="hover:text-primary">{site.phone}</a> },
+            { Icon: Mail, t: "Email us", b: <a href={`mailto:${c.details.email}`} className="hover:text-primary">{c.details.email}</a> },
+            { Icon: HeartHandshake, t: c.details.consultation_title, b: <>{c.details.consultation_body}</> },
+          ].map(({ Icon, t, b }, i) => (
             <div key={t} className="flex gap-4 mb-6">
-              <span className="w-10 h-10 shrink-0 rounded-full bg-secondary text-primary grid place-items-center"><Icon className="w-4 h-4" /></span>
+              <span className={`w-11 h-11 shrink-0 rounded-2xl ring-1 grid place-items-center ${tones[i % tones.length]}`}><Icon className="w-5 h-5" strokeWidth={1.75} /></span>
               <div><h3 className="font-semibold text-foreground mb-1">{t}</h3><p className="text-muted-foreground text-sm leading-relaxed">{b}</p></div>
             </div>
           ))}
@@ -69,7 +59,7 @@ export default function Contact() {
               <label className="grid gap-1.5 text-sm font-semibold">{c.form.name_label}<input name="name" required className={field} autoComplete="name" /></label>
               <div className="grid sm:grid-cols-2 gap-5">
                 <label className="grid gap-1.5 text-sm font-semibold">{c.form.email_label}<input name="email" type="email" required className={field} autoComplete="email" /></label>
-                <label className="grid gap-1.5 text-sm font-semibold">{c.form.phone_label}<input name="phone" type="tel" className={field} autoComplete="tel" /></label>
+                <label className="grid gap-1.5 text-sm font-semibold">{c.form.phone_label}<input name="phone" type="tel" required className={field} autoComplete="tel" /></label>
               </div>
               <label className="grid gap-1.5 text-sm font-semibold">{c.form.care_label}
                 <select name="care" required defaultValue="" className={field}><option value="" disabled>Select an option</option>{c.form.care_options.map((o) => <option key={o}>{o}</option>)}</select>

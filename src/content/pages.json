@@ -20,7 +20,11 @@
           "id": "p3",
           "text": "That's the heart of Vibrant Care. We're not an ordinary home care company. We exist to keep families together, compensate the people doing the work of love, and make sure no senior is left without options. For those without an eligible family caregiver, our professional team brings that same standard of care, so every family has a path forward."
         }
-      ]
+      ],
+      "stat": {
+        "value": "14+",
+        "label": "Years Serving Houston"
+      }
     },
     "mission": {
       "section_label": "Our Mission",
@@ -69,7 +73,7 @@
         {
           "id": "pk1",
           "title": "Receive Compensation",
-          "description": "Get paid for the care you are already providing. Eligible family members can be compensated through approved programs, and we handle the paperwork."
+          "description": "Get paid for the care you are already providing. Eligible family members can receive compensation through approved programs, and we handle all the paperwork."
         },
         {
           "id": "pk2",
@@ -89,7 +93,7 @@
         {
           "id": "pk5",
           "title": "Ongoing Support",
-          "description": "You are never on your own. Our care coordinators are available to guide you, answer questions, and support you at every step."
+          "description": "You are never on your own. Our care coordinators are available to guide you, answer questions, and support you every step of the way."
         },
         {
           "id": "pk6",
@@ -104,22 +108,22 @@
         "title": "Family Caregiver (Paid Program)",
         "type": "Full-time / Part-time",
         "location": "Houston, TX",
-        "description": "Are you caring for an eligible family member? Vibrant Care can enroll you in our paid family caregiver program. We provide all required training and ongoing support. No prior experience necessary.",
+        "description": "Are you caring for an eligible family member? Vibrant Care can enroll you in our paid family caregiver program. We provide all required training and ongoing support, and no prior experience is necessary.",
         "requirements": [
           {
-            "id": "r1",
+            "id": "fr1",
             "text": "Must be an eligible family member of the person receiving care"
           },
           {
-            "id": "r2",
+            "id": "fr2",
             "text": "Client must qualify for home care services under HHSC guidelines"
           },
           {
-            "id": "r3",
+            "id": "fr3",
             "text": "No prior caregiving experience required; training is provided"
           },
           {
-            "id": "r4",
+            "id": "fr4",
             "text": "Must pass background check"
           }
         ]
@@ -217,7 +221,7 @@
   "home": {
     "hero": {
       "headline": "Trusted Home Care for Houston Seniors",
-      "subheadline": "Vibrant Care brings compassionate, professional caregivers right to your door so your loved one can stay safe, comfortable, and independent at home.",
+      "subheadline": "Vibrant Care brings compassionate, professional caregivers right to your door, so your loved one can stay safe, comfortable, and independent at home.",
       "cta_primary": "Request a Free Consultation",
       "cta_secondary": "View Our Services",
       "trust_badges": [
@@ -289,7 +293,7 @@
     "private_pay": {
       "section_label": "Flexible Payment Options",
       "headline": "Private Pay: Care on Your Terms",
-      "body": "Not everyone qualifies for Medicaid, and and that's okay. Vibrant Care proudly serves private-pay clients who want high-quality, personalized home care without waiting on insurance approvals.",
+      "body": "Not everyone qualifies for Medicaid, and that's okay. Vibrant Care proudly serves private-pay clients who want high-quality, personalized home care without waiting on insurance approvals.",
       "cards": [
         {
           "id": "pp1",
@@ -357,9 +361,8 @@
       "cta_label": "Start with a Free Consultation"
     },
     "trust": {
-      "section_label": "Why Families Choose Us",
       "headline": "Houston Families Trust Vibrant Care",
-      "body": "We know choosing home care for someone you love is one of the most important decisions you'll ever make. Whether it's a family member stepping into a paid caregiver role or a trusted professional we place in the home, every Vibrant Care caregiver is carefully screened, trained, and matched to your family's unique needs. We go beyond ordinary home care to make sure every family has a solution that truly fits.",
+      "body": "We know choosing home care for someone you love is one of the most important decisions you'll ever make. Every Vibrant Care caregiver is carefully screened, trained, and matched to your family's unique needs. Whether you're paying privately or covered by insurance, we go beyond ordinary home care to make sure every family has a solution that truly fits.",
       "stats": [
         {
           "id": "st1",
@@ -385,9 +388,9 @@
       "testimonials": [
         {
           "id": "tm1",
-          "quote": "I had no idea I could get paid to care for my mom. Vibrant Care walked me through everything, provided the training, and now I'm her official caregiver. It's changed our lives.",
+          "quote": "From the very first call, Vibrant Care made us feel like family. They found us a caregiver who truly connects with my mother. It's made all the difference.",
           "author": "Sarah M.",
-          "location": "Houston, TX (Family Caregiver)"
+          "location": "Houston, TX"
         },
         {
           "id": "tm2",
@@ -488,95 +491,95 @@
         "id": "s3",
         "title": "Meal Prep & Grocery Shopping",
         "tagline": "Nourishing meals, every single day",
-        "description": "Good nutrition is the foundation of good health. Our caregivers plan, shop for, and prepare fresh, balanced meals tailored to your loved one's dietary needs and personal preferences, making mealtime something to look forward to.",
+        "description": "Good nutrition is the foundation of good health. Our caregivers plan, shop for, and prepare fresh, balanced meals tailored to your loved one's dietary needs and personal preferences.",
         "duties": [
           {
-            "id": "d13",
-            "text": "Nutritious meal planning and preparation"
+            "id": "d3-1",
+            "text": "Meal planning and preparation"
           },
           {
-            "id": "d14",
-            "text": "Grocery shopping and errand runs"
+            "id": "d3-2",
+            "text": "Grocery shopping and errands"
           },
           {
-            "id": "d15",
-            "text": "Accommodating dietary restrictions and preferences"
+            "id": "d3-3",
+            "text": "Special diet and nutrition support"
           },
           {
-            "id": "d16",
-            "text": "Breakfast, lunch, dinner, and snacks"
+            "id": "d3-4",
+            "text": "Hydration reminders"
           },
           {
-            "id": "d17",
-            "text": "Kitchen cleanup after meals"
+            "id": "d3-5",
+            "text": "Kitchen safety and cleanliness"
           },
           {
-            "id": "d18",
-            "text": "Monitoring food intake and appetite changes"
+            "id": "d3-6",
+            "text": "Snack and supplement preparation"
           }
         ]
       },
       {
         "id": "s5",
         "title": "Supervision & Safety",
-        "tagline": "Peace of mind, around the clock",
-        "description": "For families who need reassurance that their loved one is safe at home, our supervision and safety service provides attentive, watchful care throughout the day. Our caregivers monitor well-being, prevent accidents, and respond quickly so your family can breathe easier.",
+        "tagline": "Peace of mind around the clock",
+        "description": "Keeping your loved one safe at home requires constant awareness and quick thinking. Our caregivers are trained to identify risks, prevent accidents, and respond calmly in any situation.",
         "duties": [
           {
-            "id": "d25",
-            "text": "Continuous in-home supervision and monitoring"
+            "id": "d4-1",
+            "text": "Fall prevention and monitoring"
           },
           {
-            "id": "d26",
-            "text": "Fall prevention and hazard awareness"
+            "id": "d4-2",
+            "text": "Medication reminders"
           },
           {
-            "id": "d27",
-            "text": "Medication reminders and adherence support"
+            "id": "d4-3",
+            "text": "Emergency response readiness"
           },
           {
-            "id": "d28",
-            "text": "Emergency response and family communication"
+            "id": "d4-4",
+            "text": "Cognitive and memory support"
           },
           {
-            "id": "d29",
-            "text": "Wandering prevention for memory care clients"
+            "id": "d4-5",
+            "text": "Home safety assessments"
           },
           {
-            "id": "d30",
-            "text": "Regular wellness check-ins and status updates"
+            "id": "d4-6",
+            "text": "Overnight supervision when needed"
           }
         ]
       },
       {
         "id": "s4",
         "title": "Light Housekeeping",
-        "tagline": "A clean, safe, comfortable home",
-        "description": "A tidy home is a safe home. Our caregivers take care of the everyday household tasks that can become difficult or overwhelming, so your loved one can relax in a clean, organized environment without worry.",
+        "tagline": "A clean home, a clear mind",
+        "description": "A tidy, organized home makes a real difference in how seniors feel day to day. Our caregivers handle light housekeeping tasks so your loved one can enjoy a safe, comfortable living environment.",
         "duties": [
           {
-            "id": "d19",
+            "id": "d5-1",
             "text": "Vacuuming, sweeping, and mopping"
           },
           {
-            "id": "d20",
-            "text": "Laundry, folding, and putting away"
+            "id": "d5-2",
+            "text": "Laundry and linen changes"
           },
           {
-            "id": "d21",
-            "text": "Dishes and kitchen cleaning"
+            "id": "d5-3",
+            "text": "Dishes and kitchen tidying"
           },
           {
-            "id": "d22",
-            "text": "Bathroom and bedroom tidying"
+            "id": "d5-4",
+            "text": "Trash removal"
           },
           {
-            "id": "d23",
-            "text": "Trash removal and recycling"
+            "id": "d5-5",
+            "text": "Organizing living spaces"
           },
           {
-            "id": "d24",
-            "text": "Organizing and decluttering as needed"
+            "id": "d5-6",
+            "text": "Light dusting and surface cleaning"
           }
         ]
       },

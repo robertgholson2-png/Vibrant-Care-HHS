@@ -58,19 +58,18 @@ function Hero() {
 }
 
 function Insurers() {
-  const Item = ({ name, hidden }: { name: string; hidden?: boolean }) => (
-    <div aria-hidden={hidden} className="flex items-center justify-center px-5 py-3 rounded-lg shrink-0 bg-white border border-border shadow-sm min-w-[190px] min-h-[56px]">
-      <span className="w-1 h-8 rounded-full bg-primary mr-2.5" />
-      <span className="text-xs font-bold text-foreground whitespace-nowrap">{name}</span>
+  const Item = ({ name, logo, hidden }: { name: string; logo: string; hidden?: boolean }) => (
+    <div aria-hidden={hidden} className="flex items-center justify-center shrink-0 bg-white border border-border rounded-xl shadow-sm w-[200px] h-[84px] px-5 py-3">
+      <img src={logo} alt={hidden ? "" : name} className="max-h-[52px] max-w-full object-contain" loading="lazy" />
     </div>
   );
   return (
-    <div className="bg-background border-b border-border overflow-hidden py-3 px-4">
-      <p className="text-center text-[10px] font-semibold uppercase tracking-widest text-muted-foreground mb-2">Insurances We Accept</p>
-      <div className="relative overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_8%,black_92%,transparent)]">
+    <div className="bg-background border-b border-border overflow-hidden py-4 px-4">
+      <p className="text-center text-[11px] font-semibold uppercase tracking-widest text-primary mb-3">Insurances We Accept</p>
+      <div className="relative overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_6%,black_94%,transparent)]">
         <div className="flex gap-5 w-max animate-marquee motion-reduce:animate-none">
-          {insurers.map((n) => <Item key={n} name={n} />)}
-          {insurers.map((n) => <Item key={`${n}-dup`} name={n} hidden />)}
+          {insurers.map((n) => <Item key={n.name} {...n} />)}
+          {insurers.map((n) => <Item key={`${n.name}-dup`} {...n} hidden />)}
         </div>
       </div>
     </div>
@@ -193,7 +192,6 @@ function Trust() {
     <section className="py-24 bg-muted" aria-labelledby="trust-heading">
       <Container className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-start">
         <div>
-          <Eyebrow>{t.section_label}</Eyebrow>
           <h2 id="trust-heading" className={h2}>{t.headline}</h2>
           <p className="text-muted-foreground leading-relaxed mb-10">{t.body}</p>
           <div className="grid grid-cols-2 gap-4">

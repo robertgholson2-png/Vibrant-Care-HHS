@@ -25,7 +25,8 @@ export default function Services() {
                 <img src={images.services[s.id]} alt={s.title} className="rounded-2xl w-full aspect-[4/3] object-cover" loading="lazy" />
               </div>
               <div>
-                <p className="text-xs font-semibold tracking-[0.2em] uppercase text-primary mb-3">{s.tagline}</p>
+                <p className="text-xs font-semibold tracking-[0.2em] uppercase text-primary mb-1">{s.tagline}</p>
+                <p className="text-xs font-semibold text-muted-foreground mb-3">Service {String(i + 1).padStart(2, "0")}</p>
                 <h2 className="text-foreground font-semibold mb-4 text-[clamp(1.5rem,2.5vw,2rem)]">{s.title}</h2>
                 <p className="text-muted-foreground leading-relaxed mb-7">{s.description}</p>
                 <ul className="grid grid-cols-1 sm:grid-cols-2 gap-3">

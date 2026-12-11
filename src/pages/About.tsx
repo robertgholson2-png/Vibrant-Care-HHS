@@ -18,7 +18,13 @@ export default function About() {
             <h2 className={h2}>{about.story.headline}</h2>
             {about.story.paragraphs.map((p) => <p key={p.id} className="text-muted-foreground leading-relaxed mb-4">{p.text}</p>)}
           </div>
-          <img src={images.aboutStory} alt="Caregiver and senior client sharing a warm moment" className="rounded-2xl w-full aspect-[4/3] object-cover" loading="lazy" />
+          <div className="relative">
+            <img src={images.aboutStory} alt="Caregiver and senior client sharing a warm moment" className="rounded-2xl w-full aspect-[4/3] object-cover" loading="lazy" />
+            <div className="absolute -bottom-6 left-6 bg-primary text-primary-foreground rounded-2xl px-6 py-4 shadow-lg">
+              <div className="font-heading text-3xl font-bold leading-none">{about.story.stat.value}</div>
+              <div className="text-sm text-white/85 mt-1">{about.story.stat.label}</div>
+            </div>
+          </div>
         </Container>
       </section>
 

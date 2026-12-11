@@ -72,7 +72,7 @@ export default function Careers() {
                     <li key={r.id} className="flex gap-2 text-sm text-foreground/80"><CircleCheckBig className="w-4 h-4 shrink-0 mt-0.5 text-primary" />{r.text}</li>
                   ))}
                 </ul>
-                <a href="#apply" className="mt-auto inline-flex justify-center h-10 items-center rounded-full border border-primary text-primary text-sm font-semibold hover:bg-primary hover:text-primary-foreground transition-colors">Apply Now</a>
+                <a href="#apply" className="mt-auto inline-flex justify-center h-10 items-center rounded-full border border-primary text-primary text-sm font-semibold hover:bg-primary hover:text-primary-foreground transition-colors">Apply for This Role</a>
               </article>
             ))}
           </div>

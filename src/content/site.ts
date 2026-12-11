@@ -30,9 +30,8 @@ export const images = {
     s3: "/images/services-meal-prep.jpg",
     s4: "/images/services-housekeeping.jpg",
     s5: "/images/services-supervision-safety.jpg",
-    // TODO: swap in the live site photos for these two once downloaded.
-    s6: "/images/about-story.jpg",
-    s7: "/images/home-cta-split.jpg",
+    s6: "/images/services-alzheimers-dementia.jpg",
+    s7: "/images/services-post-surgery-care.jpg",
   } as Record<string, string>,
 };
 
@@ -45,11 +44,11 @@ export const nav = [
 ];
 
 export const insurers = [
-  "Community Health Choice",
-  "Molina Healthcare of Texas",
-  "UnitedHealthcare Community Plan",
-  "Texas Children's Health Plan",
-  "Amerigroup / Wellpoint",
+  { name: "Community Health Choice", logo: "/images/insurers/community-health-choice.png" },
+  { name: "Molina Healthcare of Texas", logo: "/images/insurers/molina.png" },
+  { name: "UnitedHealthcare Community Plan", logo: "/images/insurers/unitedhealthcare.png" },
+  { name: "Texas Children's Health Plan", logo: "/images/insurers/texas-childrens.png" },
+  { name: "Amerigroup / Wellpoint", logo: "/images/insurers/wellpoint.png" },
 ];
 
 // Footer service links → anchors on the Services page.
