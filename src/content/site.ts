@@ -12,8 +12,8 @@ export const site = {
   address: ["1 Riverway Dr #1700", "Houston, TX 77056"],
   hours: ["Mon – Fri: 8am – 6pm", "24/7 Care Available"],
   taglines: ["Compassionate Care", "Vibrant Lives", "Better Together"],
-  // TODO: add real profile URLs. The live site links to the bare facebook.com / instagram.com / linkedin.com homepages.
-  social: { facebook: "", instagram: "", linkedin: "" },
+  // Same links the GoDaddy site used. Swap in the real profile URLs when ready.
+  social: { facebook: "https://www.facebook.com/", instagram: "https://www.instagram.com/", linkedin: "https://www.linkedin.com/" },
 };
 
 // Photos from the original vibrantcare.health site (Getty stock licensed through GoDaddy).
