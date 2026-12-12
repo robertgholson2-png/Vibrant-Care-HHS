@@ -13,7 +13,7 @@ export const site = {
   hours: ["Mon – Fri: 8am – 6pm", "24/7 Care Available"],
   taglines: ["Compassionate Care", "Vibrant Lives", "Better Together"],
   // TODO: add real profile URLs. The live site links to the bare facebook.com / instagram.com / linkedin.com homepages.
-  social: { facebook: "", instagram: "", linkedin: "" },
+  social: { facebook: "https://www.facebook.com/", instagram: "https://www.instagram.com/", linkedin: "https://www.linkedin.com/" },
 };
 
 // Photos from the original vibrantcare.health site (Getty stock licensed through GoDaddy).
