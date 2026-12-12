@@ -33,7 +33,7 @@ function Hero() {
         <div className="max-w-xl">
           <p className="flex flex-wrap items-center gap-x-2 mb-5 text-[11px] font-semibold tracking-[0.2em] uppercase text-white/60">
             {site.taglines.map((t, i) => (
-              <span key={t} className="flex items-center gap-2">
+              <span key={t} className="flex items-center gap-2 whitespace-nowrap">
                 {i > 0 && <span className="w-[3px] h-[3px] rounded-full bg-white/30" />}{t}
               </span>
             ))}

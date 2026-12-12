@@ -16,7 +16,9 @@ export function Footer() {
         <div className="col-span-2 lg:col-span-1">
           <Link to="/" className="inline-block mb-5"><Logo light /></Link>
           <p className="flex flex-wrap gap-x-2 text-xs font-semibold tracking-[0.15em] uppercase text-accent mb-4">
-            {site.taglines.join(" · ")}
+            {site.taglines.map((t, i) => (
+              <span key={t} className="whitespace-nowrap">{i > 0 && "· "}{t}</span>
+            ))}
           </p>
           <p className="text-sm leading-relaxed mb-6 text-white/60">
             Compassionate home care for Houston's seniors, helping families find peace of mind.
