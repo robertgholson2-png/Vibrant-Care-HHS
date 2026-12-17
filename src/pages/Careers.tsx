@@ -6,21 +6,50 @@ import { images, pages, sendForm, site } from "../content/site";
 const careers = pages.careers;
 const perkIcons = [HandCoins, GraduationCap, HeartHandshake, CalendarClock, LifeBuoy, UserCheck];
 const field = "w-full rounded-lg border border-border bg-white px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-primary";
+const chip = "cursor-pointer select-none rounded-full border border-border bg-white px-4 py-2 text-sm font-medium text-foreground/80 hover:border-primary has-[:checked]:bg-primary has-[:checked]:border-primary has-[:checked]:text-primary-foreground has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-primary";
+
+// Availability options used to match caregivers with clients' schedules.
+const days = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"];
+const shifts = ["Mornings (7am–12pm)", "Afternoons (12pm–5pm)", "Evenings (5pm–10pm)", "Overnight (10pm–7am)", "Live-in / 24-hour"];
+const counties = ["Harris", "Fort Bend", "Waller", "Montgomery", "Liberty", "Brazoria"];
+
+function Chips({ name, options, short }: { name: string; options: string[]; short?: (o: string) => string }) {
+  return (
+    <div className="flex flex-wrap gap-2">
+      {options.map((o) => (
+        <label key={o} className={chip}>
+          <input type="checkbox" name={name} value={o} className="sr-only" />
+          {short ? short(o) : o}
+        </label>
+      ))}
+    </div>
+  );
+}
 
 export default function Careers() {
   const [sent, setSent] = useState(false);
   const [open, setOpen] = useState(0);
 
-  const [status, setStatus] = useState<"idle" | "sending" | "error">("idle");
+  const [status, setStatus] = useState<"idle" | "sending" | "error" | "missing">("idle");
 
   async function onSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
     const d = new FormData(e.currentTarget);
+    const list = (k: string) => d.getAll(k).join(", ");
+    if (!d.getAll("days").length || !d.getAll("shifts").length) {
+      setStatus("missing");
+      document.getElementById("availability")?.scrollIntoView({ behavior: "smooth", block: "center" });
+      return;
+    }
     setStatus("sending");
     try {
       await sendForm("application", {
         Name: d.get("name"), Email: d.get("email"), Phone: d.get("phone"),
-      Position: d.get("position"), Experience: d.get("experience"), Availability: d.get("availability"), Message: d.get("message"), company: d.get("company"),
+        Position: d.get("position"), Experience: d.get("experience"), "Work Type": d.get("worktype"),
+        "Days Available": list("days"), "Shifts Available": list("shifts"), "Hours Per Week": d.get("hours"),
+        "Earliest Start Date": d.get("start") || "Not given", "Counties Willing to Work": list("counties") || "Not given",
+        "Reliable Transportation": d.get("transport"), "Schedule Notes": d.get("schedule_notes") || "None",
+        Message: d.get("message"), company: d.get("company"),
       });
       setSent(true);
     } catch {
@@ -130,12 +159,48 @@ export default function Careers() {
                     <option>No experience (will train)</option><option>Less than 1 year</option><option>1–3 years</option><option>3–5 years</option><option>5+ years</option>
                   </select>
                 </label>
-                <label className="grid gap-1.5 text-sm font-semibold">Availability
-                  <select name="availability" className={field}>
+                <label className="grid gap-1.5 text-sm font-semibold">Work Type
+                  <select name="worktype" className={field}>
                     <option>Full-time</option><option>Part-time</option><option>Weekends only</option><option>Flexible</option>
                   </select>
                 </label>
               </div>
+
+              <fieldset id="availability" className="grid gap-5 rounded-xl border border-border bg-secondary/30 p-5 sm:p-6 scroll-mt-24">
+                <legend className="px-2 text-base font-semibold text-foreground">Your Availability</legend>
+                <p className="-mt-2 text-sm text-muted-foreground">We match caregivers with clients whose schedules fit yours. Pick every day and time you can work.</p>
+                <div className="grid gap-2">
+                  <p className="text-sm font-semibold">Days You Can Work *</p>
+                  <Chips name="days" options={days} short={(o) => o.slice(0, 3)} />
+                </div>
+                <div className="grid gap-2">
+                  <p className="text-sm font-semibold">Times You Can Work *</p>
+                  <Chips name="shifts" options={shifts} />
+                </div>
+                <div className="grid sm:grid-cols-2 gap-5">
+                  <label className="grid gap-1.5 text-sm font-semibold">Hours Per Week
+                    <select name="hours" className={field}>
+                      <option>Under 20 hours</option><option>20–30 hours</option><option>30–40 hours</option><option>40+ hours</option>
+                    </select>
+                  </label>
+                  <label className="grid gap-1.5 text-sm font-semibold">Earliest Start Date
+                    <input name="start" type="date" className={field} />
+                  </label>
+                </div>
+                <div className="grid gap-2">
+                  <p className="text-sm font-semibold">Counties You're Willing to Work In</p>
+                  <Chips name="counties" options={counties} />
+                </div>
+                <label className="grid gap-1.5 text-sm font-semibold">Do you have reliable transportation?
+                  <select name="transport" className={field}>
+                    <option>Yes</option><option>No</option>
+                  </select>
+                </label>
+                <label className="grid gap-1.5 text-sm font-semibold">Schedule Details
+                  <textarea name="schedule_notes" rows={3} className={field} placeholder="Example: Mon, Wed, Fri 8am–2pm. Can't work Sunday mornings." />
+                </label>
+                {status === "missing" && <p role="alert" className="text-sm text-red-700">Please pick at least one day and one time you can work.</p>}
+              </fieldset>
               <label className="grid gap-1.5 text-sm font-semibold">Tell Us About Yourself
                 <textarea name="message" rows={5} className={field} placeholder="Share a little about your caregiving experience and why you want to join Vibrant Care…" />
               </label>
