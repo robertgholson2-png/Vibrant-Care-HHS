@@ -4,6 +4,9 @@ import { Container, Eyebrow, PageHero, h2, tones } from "../components/Section";
 import { images, pages, sendForm, site } from "../content/site";
 
 const careers = pages.careers;
+// Job openings live in pages.json; when the list is empty the Openings section and Position field are hidden.
+type Opening = { id: string; title: string; type: string; location: string; description: string; requirements: { id: string; text: string }[] };
+const openings = careers.openings as Opening[];
 const perkIcons = [HandCoins, GraduationCap, HeartHandshake, CalendarClock, LifeBuoy, UserCheck];
 const field = "w-full rounded-lg border border-border bg-white px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-primary";
 const chip = "cursor-pointer select-none rounded-full border border-border bg-white px-4 py-2 text-sm font-medium text-foreground/80 hover:border-primary has-[:checked]:bg-primary has-[:checked]:border-primary has-[:checked]:text-primary-foreground has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-primary";
@@ -45,7 +48,7 @@ export default function Careers() {
     try {
       await sendForm("application", {
         Name: d.get("name"), Email: d.get("email"), Phone: d.get("phone"),
-        Position: d.get("position"), Experience: d.get("experience"), "Work Type": d.get("worktype"),
+        Position: d.get("position") || "General application", Experience: d.get("experience"), "Work Type": d.get("worktype"),
         "Days Available": list("days"), "Shifts Available": list("shifts"), "Hours Per Week": d.get("hours"),
         "Earliest Start Date": d.get("start") || "Not given", "Counties Willing to Work": list("counties") || "Not given",
         "Reliable Transportation": d.get("transport"), "Schedule Notes": d.get("schedule_notes") || "None",
@@ -89,11 +92,12 @@ export default function Careers() {
         </Container>
       </section>
 
+      {openings.length > 0 && (
       <section className="py-16 md:py-24 bg-muted">
         <Container>
           <h2 className={`${h2} mb-10 text-center`}>Current Openings in Houston</h2>
           <div className="flex flex-col gap-4 max-w-4xl mx-auto">
-            {careers.openings.map((j, idx) => {
+            {openings.map((j, idx) => {
               const isOpen = open === idx;
               return (
                 <article key={j.id} className="bg-card rounded-2xl border border-border overflow-hidden">
@@ -126,6 +130,7 @@ export default function Careers() {
           </div>
         </Container>
       </section>
+      )}
 
       <section id="apply" className="py-16 md:py-24 bg-background scroll-mt-16">
         <Container className="max-w-2xl">
@@ -146,13 +151,15 @@ export default function Careers() {
                 <label className="grid gap-1.5 text-sm font-semibold">Email Address *<input name="email" type="email" required className={field} autoComplete="email" /></label>
                 <label className="grid gap-1.5 text-sm font-semibold">Phone Number *<input name="phone" type="tel" required className={field} autoComplete="tel" /></label>
               </div>
+{openings.length > 0 && (
               <label className="grid gap-1.5 text-sm font-semibold">Position of Interest *
                 <select name="position" required defaultValue="" className={field}>
                   <option value="" disabled>Select a position</option>
-                  {careers.openings.map((j) => <option key={j.id}>{j.title}</option>)}
+                  {openings.map((j) => <option key={j.id}>{j.title}</option>)}
                   <option>Open to Any Role</option>
                 </select>
               </label>
+              )}
               <div className="grid sm:grid-cols-2 gap-5">
                 <label className="grid gap-1.5 text-sm font-semibold">Years of Experience
                   <select name="experience" className={field}>
