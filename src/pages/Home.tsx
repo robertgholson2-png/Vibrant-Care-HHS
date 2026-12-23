@@ -17,7 +17,7 @@ export default function Home() {
       <PrivatePay />
       <HowItWorks />
       <Trust />
-      <CtaSplit cta={home.cta} />
+      <CtaSplit cta={home.cta} image={images.homeCta} />
     </>
   );
 }
