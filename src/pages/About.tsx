@@ -1,5 +1,4 @@
 import { HandHeart, Heart, House, ShieldCheck } from "lucide-react";
-import { CtaSplit } from "../components/CtaSplit";
 import { Container, Eyebrow, PageHero, h2, tones } from "../components/Section";
 import { images, pages } from "../content/site";
 
@@ -50,7 +49,6 @@ export default function About() {
         </Container>
       </section>
 
-      <CtaSplit cta={about.cta} muted />
     </>
   );
 }
